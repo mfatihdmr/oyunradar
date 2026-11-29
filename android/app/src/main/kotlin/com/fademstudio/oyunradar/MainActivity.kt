@@ -1,4 +1,4 @@
-package com.cineva.oyunradar
+package com.fademstudio.oyunradar
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -2,7 +2,7 @@
 
 **Effective date:** November 29, 2026
 **Contact:** muhammetfatihdemr@gmail.com
-**App:** OyunRadar (`com.cineva.oyunradar`), version 1.0.0
+**App:** OyunRadar (`com.fademstudio.oyunradar`), version 1.0.0
 
 ## 1. Overview
 

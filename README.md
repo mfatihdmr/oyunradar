@@ -99,7 +99,7 @@ All of them are `--dart-define` values read in `lib/core/config/app_config.dart`
 | `SUPPORT_EMAIL` | Settings → support (`mailto:`) | empty |
 | `PRIVACY_POLICY_URL` | Settings → privacy policy | empty |
 | `TERMS_URL` | Settings → terms | empty |
-| `PLAY_STORE_ID` | Used by Rate and Share | `com.cineva.oyunradar` |
+| `PLAY_STORE_ID` | Used by Rate and Share | `com.fademstudio.oyunradar` |
 
 The AdMob application id also has to reach `AndroidManifest.xml`. It is injected
 from Gradle so it is declared once:
@@ -117,7 +117,7 @@ flutter build appbundle --release \
   --dart-define=SUPPORT_EMAIL=support@example.com \
   --dart-define=PRIVACY_POLICY_URL=https://example.com/privacy \
   --dart-define=TERMS_URL=https://example.com/terms \
-  --dart-define=PLAY_STORE_ID=com.cineva.oyunradar
+  --dart-define=PLAY_STORE_ID=com.fademstudio.oyunradar
 ```
 
 Release `assemble`/`bundle` tasks reject a missing or test `ADMOB_APP_ID` Gradle

@@ -172,7 +172,7 @@ class AppConfig {
   /// Application id once it is on the store; used by "Rate" and "Share".
   static const String playStoreId = String.fromEnvironment(
     'PLAY_STORE_ID',
-    defaultValue: 'com.cineva.oyunradar',
+    defaultValue: 'com.fademstudio.oyunradar',
   );
 
   static String get playStoreUrl =>

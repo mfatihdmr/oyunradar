@@ -15,7 +15,7 @@ val keystoreProperties = Properties().apply {
 }
 
 android {
-    namespace = "com.cineva.oyunradar"
+    namespace = "com.fademstudio.oyunradar"
     compileSdk = 36
     // Shared by every plugin; a mismatch makes Gradle pick the lower one and fail.
     ndkVersion = "27.0.12077973"
@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.cineva.oyunradar"
+        applicationId = "com.fademstudio.oyunradar"
         // AdMob's SDK requires API 23; Flutter's default of 21 is too low.
         minSdk = 23
         // Google Play requires API 36 for new apps from 31 August 2026.
