@@ -1,0 +1,299 @@
+import 'dart:convert';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Device-local persistence: user settings, favourites, wishlist and history.
+///
+/// RAWG's own "personal data" endpoints require an OAuth login with a RAWG
+/// account, so the library lives entirely on the device. Nothing is uploaded.
+class LocalStore {
+  LocalStore(this._prefs);
+
+  static Future<LocalStore> open() async =>
+      LocalStore(await SharedPreferences.getInstance());
+
+  final SharedPreferences _prefs;
+
+  static const _kThemeMode = 'settings.themeMode';
+  static const _kLocale = 'settings.locale';
+  static const _kLowData = 'settings.lowData';
+  static const _kHighRes = 'settings.highResImages';
+  static const _kAdsEnabled = 'settings.adsEnabled';
+  static const _kRemindWishlist = 'settings.remindWishlist';
+  static const _kFavourites = 'library.favourites';
+  static const _kWishlist = 'library.wishlist';
+  static const _kPlayed = 'library.played';
+  static const _kRatings = 'library.myRatings';
+  static const _kNotes = 'library.notes';
+  static const _kHistory = 'library.history';
+  static const _kSnapshots = 'library.snapshots';
+  static const _kSearchHistory = 'search.history';
+  static const _kPremiumUntil = 'entitlements.premiumUntil';
+  static const _kFirstLaunch = 'meta.firstLaunch';
+  static const _kInstallId = 'meta.installId';
+
+  // ---- settings ----
+
+  String get themeMode => _prefs.getString(_kThemeMode) ?? 'system';
+  Future<void> setThemeMode(String value) =>
+      _prefs.setString(_kThemeMode, value);
+
+  String? get localeCode => _prefs.getString(_kLocale);
+  Future<void> setLocaleCode(String? value) async {
+    if (value == null) {
+      await _prefs.remove(_kLocale);
+    } else {
+      await _prefs.setString(_kLocale, value);
+    }
+  }
+
+  bool get lowDataMode => _prefs.getBool(_kLowData) ?? false;
+  Future<void> setLowDataMode(bool value) => _prefs.setBool(_kLowData, value);
+
+  bool get highResImages => _prefs.getBool(_kHighRes) ?? false;
+  Future<void> setHighResImages(bool value) => _prefs.setBool(_kHighRes, value);
+
+  bool get adsEnabled => _prefs.getBool(_kAdsEnabled) ?? true;
+  Future<void> setAdsEnabled(bool value) => _prefs.setBool(_kAdsEnabled, value);
+
+  bool get remindWishlist => _prefs.getBool(_kRemindWishlist) ?? false;
+  Future<void> setRemindWishlist(bool value) =>
+      _prefs.setBool(_kRemindWishlist, value);
+
+  DateTime? get firstLaunch {
+    final raw = _prefs.getInt(_kFirstLaunch);
+    return raw == null ? null : DateTime.fromMillisecondsSinceEpoch(raw);
+  }
+
+  Future<void> ensureFirstLaunch() async {
+    if (_prefs.containsKey(_kFirstLaunch)) return;
+    await _prefs.setInt(_kFirstLaunch, DateTime.now().millisecondsSinceEpoch);
+  }
+
+  String get installId {
+    var id = _prefs.getString(_kInstallId);
+    if (id == null || id.isEmpty) {
+      id = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
+      _prefs.setString(_kInstallId, id);
+    }
+    return id;
+  }
+
+  // ---- library sets ----
+
+  Set<String> _readSet(String key) {
+    final raw = _prefs.getString(key);
+    if (raw == null || raw.isEmpty) return <String>{};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) {
+        return decoded.whereType<String>().toSet();
+      }
+    } catch (_) {}
+    return <String>{};
+  }
+
+  Future<void> _writeSet(String key, Set<String> value) =>
+      _prefs.setString(key, jsonEncode(value.toList()));
+
+  Set<String> get favourites => _readSet(_kFavourites);
+  Set<String> get wishlist => _readSet(_kWishlist);
+  Set<String> get played => _readSet(_kPlayed);
+
+  Future<void> toggleFavourite(String slug) => _toggle(_kFavourites, slug);
+  Future<void> toggleWishlist(String slug) => _toggle(_kWishlist, slug);
+  Future<void> togglePlayed(String slug) => _toggle(_kPlayed, slug);
+
+  Future<void> _toggle(String key, String slug) async {
+    final set = _readSet(key);
+    if (!set.add(slug)) set.remove(slug);
+    await _writeSet(key, set);
+  }
+
+  Future<void> setFavourite(String slug, bool value) =>
+      _setMember(_kFavourites, slug, value);
+  Future<void> setWishlist(String slug, bool value) =>
+      _setMember(_kWishlist, slug, value);
+  Future<void> setPlayed(String slug, bool value) =>
+      _setMember(_kPlayed, slug, value);
+
+  Future<void> _setMember(String key, String slug, bool value) async {
+    final set = _readSet(key);
+    if (value) {
+      set.add(slug);
+    } else {
+      set.remove(slug);
+    }
+    await _writeSet(key, set);
+  }
+
+  // ---- personal ratings & notes ----
+
+  Map<String, double> get myRatings {
+    final raw = _prefs.getString(_kRatings);
+    if (raw == null) return {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return decoded.map((k, v) => MapEntry('$k', (v as num).toDouble()));
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  Future<void> setMyRating(String slug, double? value) async {
+    final map = Map<String, double>.from(myRatings);
+    if (value == null) {
+      map.remove(slug);
+    } else {
+      map[slug] = value;
+    }
+    await _prefs.setString(_kRatings, jsonEncode(map));
+  }
+
+  Map<String, String> get myNotes {
+    final raw = _prefs.getString(_kNotes);
+    if (raw == null) return {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return decoded.map((k, v) => MapEntry('$k', '$v'));
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  Future<void> setMyNote(String slug, String? value) async {
+    final map = Map<String, String>.from(myNotes);
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) {
+      map.remove(slug);
+    } else {
+      map[slug] = text.length > 500 ? text.substring(0, 500) : text;
+    }
+    await _prefs.setString(_kNotes, jsonEncode(map));
+  }
+
+  // ---- history (slug -> stored json snapshot) ----
+
+  List<String> get history {
+    final raw = _prefs.getString(_kHistory);
+    if (raw == null) return const [];
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is List) return decoded.whereType<String>().toList();
+    } catch (_) {}
+    return const [];
+  }
+
+  /// Compact game payloads kept locally so the library and the history list
+  /// still render when the request quota is exhausted or the device is offline.
+  Map<String, dynamic> get snapshots {
+    final raw = _prefs.getString(_kSnapshots);
+    if (raw == null) return {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) return decoded.cast<String, dynamic>();
+    } catch (_) {}
+    return {};
+  }
+
+  Map<String, dynamic>? snapshotFor(String slug) => snapshots[slug];
+
+  Future<void> putSnapshot(Map<String, dynamic> snapshot) async {
+    final slug = snapshot['slug'] as String?;
+    if (slug == null || slug.isEmpty) return;
+    final map = Map<String, dynamic>.from(snapshots);
+    map
+      ..remove(slug)
+      ..[slug] = snapshot;
+    if (map.length > 250) {
+      final referenced = <String>{
+        ...favourites,
+        ...wishlist,
+        ...played,
+        ...myRatings.keys,
+        ...myNotes.keys,
+        ...history,
+      };
+      final overflow = map.length - 250;
+      final removable = map.keys.where((key) => !referenced.contains(key));
+      for (final key in removable.take(overflow)) {
+        map.remove(key);
+      }
+    }
+    await _prefs.setString(_kSnapshots, jsonEncode(map));
+  }
+
+  Future<void> pushHistory(Map<String, dynamic> snapshot) async {
+    final slug = snapshot['slug'] as String?;
+    if (slug == null) return;
+    await putSnapshot(snapshot);
+    final list = history.where((s) => s != slug).toList()..insert(0, slug);
+    await _prefs.setString(_kHistory, jsonEncode(list.take(30).toList()));
+  }
+
+  Future<void> clearHistory() => _prefs.remove(_kHistory);
+
+  // ---- search history ----
+
+  List<String> get searchHistory =>
+      _prefs.getStringList(_kSearchHistory) ?? const [];
+
+  Future<void> pushSearchTerm(String term) async {
+    final clean = term.trim();
+    if (clean.length < 2) return;
+    final list =
+        searchHistory
+            .where((t) => t.toLowerCase() != clean.toLowerCase())
+            .toList()
+          ..insert(0, clean);
+    await _prefs.setStringList(_kSearchHistory, list.take(12).toList());
+  }
+
+  Future<void> removeSearchTerm(String term) async {
+    final clean = term.trim().toLowerCase();
+    final list =
+        searchHistory
+            .where((item) => item.trim().toLowerCase() != clean)
+            .toList();
+    await _prefs.setStringList(_kSearchHistory, list);
+  }
+
+  Future<void> clearSearchHistory() => _prefs.remove(_kSearchHistory);
+
+  // ---- entitlements (rewarded ad unlocks) ----
+
+  DateTime? get premiumUntil {
+    final raw = _prefs.getInt(_kPremiumUntil);
+    return raw == null ? null : DateTime.fromMillisecondsSinceEpoch(raw);
+  }
+
+  bool get premiumActive {
+    final until = premiumUntil;
+    return until != null && until.isAfter(DateTime.now());
+  }
+
+  Future<void> grantPremium(Duration duration) async {
+    final base = premiumActive ? premiumUntil! : DateTime.now();
+    await _prefs.setInt(
+      _kPremiumUntil,
+      base.add(duration).millisecondsSinceEpoch,
+    );
+  }
+
+  Future<void> resetLibrary() async {
+    for (final key in [
+      _kFavourites,
+      _kWishlist,
+      _kPlayed,
+      _kRatings,
+      _kNotes,
+      _kSnapshots,
+    ]) {
+      await _prefs.remove(key);
+    }
+    await clearHistory();
+    await clearSearchHistory();
+  }
+}
