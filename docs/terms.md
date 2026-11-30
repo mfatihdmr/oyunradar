@@ -1,6 +1,6 @@
 # OyunRadar — Terms of Service
 
-**Effective date:** November 29, 2026
+**Effective date:** November 30, 2026
 **Contact:** muhammetfatihdemr@gmail.com
 **App:** OyunRadar (`com.fademstudio.oyunradar`), version 1.0.0
 
@@ -23,7 +23,8 @@ owners.
 ## 3. Accounts
 
 No account is required. Your library and preferences are stored only on your
-device and are lost if you uninstall the app without exporting them.
+device. You can remove library and history data with **Reset library**;
+uninstalling the app or clearing its Android app data removes everything.
 
 ## 4. Acceptable use
 

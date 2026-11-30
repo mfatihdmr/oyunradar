@@ -5,9 +5,10 @@
         powershell -ExecutionPolicy Bypass -File tool/make_icon.ps1
         dart run flutter_launcher_icons
 
-    Produces a solid square icon plus a transparent, inset foreground for the
-    Android adaptive icon (the adaptive mask only keeps the centre ~66% of the
-    canvas, so the artwork is scaled and re-centred for that layer).
+    Produces a transparent, inset legacy icon plus a transparent, inset
+    foreground for the Android adaptive icon (the adaptive mask only keeps the
+    centre ~66% of the canvas, so the artwork is scaled and re-centred for that
+    layer).
 #>
 
 param(
@@ -110,8 +111,16 @@ function New-RadarBitmap {
 }
 
 if (-not $SkipSquare) {
+    $art = New-Object System.Drawing.Bitmap($size, $size)
+    New-RadarBitmap -Target $art
+
     $square = New-Object System.Drawing.Bitmap($size, $size)
-    New-RadarBitmap -Target $square
+    $composite = [System.Drawing.Graphics]::FromImage($square)
+    $composite.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $composite.DrawImage($art, 64, 64, 896, 896)
+    $composite.Dispose()
+    $art.Dispose()
+
     $path = Join-Path $outDir 'app_icon.png'
     $square.Save($path, [System.Drawing.Imaging.ImageFormat]::Png)
     $square.Dispose()

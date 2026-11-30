@@ -477,7 +477,7 @@ void main() {
   ) async {
     useViewport(tester, const Size(320, 640));
     final store = await openTestStore();
-    final client = await RawgClient.create(deviceId: 'settings-test');
+    final client = await RawgClient.create();
     final container = await testContainer(
       store: store,
       overrides: [

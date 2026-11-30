@@ -16,20 +16,17 @@ import 'response_cache.dart';
 ///  - exponential backoff on 429/5xx
 ///  - never logs the raw key
 class RawgClient {
-  RawgClient._(this._dio, this._cache, String deviceId)
-    : _random = Random.secure() {
+  RawgClient._(this._dio, this._cache) : _random = Random.secure() {
     _dio.options.headers.addAll({
       'Accept': 'application/json',
-      // Lets the proxy apply the per-device limit instead of one shared bucket.
-      'X-Device-Id': deviceId,
       if (AppConfig.proxyToken.isNotEmpty)
         'X-Proxy-Token': AppConfig.proxyToken,
     });
   }
 
-  static Future<RawgClient> create({required String deviceId}) async {
+  static Future<RawgClient> create() async {
     final cache = await ResponseCache.instance();
-    return RawgClient._(_defaultDio(), cache, deviceId);
+    return RawgClient._(_defaultDio(), cache);
   }
 
   final Dio _dio;

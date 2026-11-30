@@ -48,7 +48,7 @@ secret and is **never** compiled into the APK.
 
 - Release builds point `RAWG_BASE_URL` at the Worker. When that value is set,
   `AppConfig.directApiKey` returns `null` and the client only sends
-  `X-Proxy-Token` plus its `X-Device-Id` installation id.
+  `X-Proxy-Token`; no installation identifier is transmitted.
 - `RAWG_API_KEY` is a development convenience for hitting `api.rawg.io`
   directly; leave it out of release builds.
 - `RawgClient` recursively strips any `key=<secret>` from cached payloads, so a
@@ -205,8 +205,8 @@ the repository carries no binary source asset.
 ## 8. Privacy
 
 The app stores favourites, ratings, notes and history on the device only. There
-is no account, no analytics SDK and no server of our own beyond the RAWG proxy,
-which sees requests and an installation id. AdMob collects under its own policy,
+is no account, no analytics SDK and no user-profile backend. The RAWG proxy sees
+catalogue requests and the client IP. AdMob collects under its own policy,
 which is why `PRIVACY_POLICY_URL` must be set to a real page before release and
 declared in the Play Console data-safety form.
 

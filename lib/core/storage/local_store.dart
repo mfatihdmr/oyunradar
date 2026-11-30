@@ -30,7 +30,6 @@ class LocalStore {
   static const _kSearchHistory = 'search.history';
   static const _kPremiumUntil = 'entitlements.premiumUntil';
   static const _kFirstLaunch = 'meta.firstLaunch';
-  static const _kInstallId = 'meta.installId';
 
   // ---- settings ----
 
@@ -68,15 +67,6 @@ class LocalStore {
   Future<void> ensureFirstLaunch() async {
     if (_prefs.containsKey(_kFirstLaunch)) return;
     await _prefs.setInt(_kFirstLaunch, DateTime.now().millisecondsSinceEpoch);
-  }
-
-  String get installId {
-    var id = _prefs.getString(_kInstallId);
-    if (id == null || id.isEmpty) {
-      id = DateTime.now().microsecondsSinceEpoch.toRadixString(36);
-      _prefs.setString(_kInstallId, id);
-    }
-    return id;
   }
 
   // ---- library sets ----

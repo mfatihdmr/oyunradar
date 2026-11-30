@@ -35,7 +35,7 @@ Future<void> main() async {
 
   final store = await LocalStore.open();
   await store.ensureFirstLaunch();
-  final client = await RawgClient.create(deviceId: store.installId);
+  final client = await RawgClient.create();
 
   runApp(
     ProviderScope(

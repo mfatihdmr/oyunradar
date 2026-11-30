@@ -13,24 +13,20 @@ void main() {
       expect(store.premiumActive, isFalse);
     });
 
-    test(
-      'records the first launch once and keeps a stable install id',
-      () async {
-        final store = await openTestStore();
-        expect(store.firstLaunch, isNull);
-        await store.ensureFirstLaunch();
-        final recorded = store.firstLaunch;
-        expect(recorded, isNotNull);
+    test('records the first launch once', () async {
+      final store = await openTestStore();
+      expect(store.firstLaunch, isNull);
+      await store.ensureFirstLaunch();
+      final recorded = store.firstLaunch;
+      expect(recorded, isNotNull);
 
-        await store.ensureFirstLaunch();
-        expect(
-          store.firstLaunch,
-          recorded,
-          reason: 'must not move on every launch',
-        );
-        expect(store.installId, isNotEmpty);
-      },
-    );
+      await store.ensureFirstLaunch();
+      expect(
+        store.firstLaunch,
+        recorded,
+        reason: 'must not move on every launch',
+      );
+    });
 
     test('clearing the locale falls back to the device language', () async {
       final store = await openTestStore();

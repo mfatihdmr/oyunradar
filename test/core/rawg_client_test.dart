@@ -12,7 +12,7 @@ void main() {
 
   setUpAll(() async {
     SharedPreferences.setMockInitialValues(const {});
-    subject = await RawgClient.create(deviceId: 'oyunradar-test');
+    subject = await RawgClient.create();
   });
 
   setUp(() async {
