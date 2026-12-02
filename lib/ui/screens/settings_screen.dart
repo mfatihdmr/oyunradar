@@ -11,6 +11,7 @@ import '../../core/utils/context_x.dart';
 import '../../core/utils/formatters.dart';
 import '../../state/library.dart';
 import '../../state/providers.dart';
+import '../../state/reminders.dart';
 import '../widgets/app_ui.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -213,6 +214,21 @@ class SettingsScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 14),
             _SettingsSection(
+              title: l10n.settingsNotifications,
+              icon: Icons.notifications_outlined,
+              color: Palette.accentAlt,
+              children: [
+                SwitchListTile(
+                  title: Text(l10n.settingsComingSoonAlerts),
+                  subtitle: Text(l10n.settingsComingSoonAlertsHint),
+                  secondary: const Icon(Icons.event_available_outlined),
+                  value: settings.remindWishlist,
+                  onChanged: (value) => _setReminders(ref, context, value),
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+            _SettingsSection(
               title: l10n.settingsAbout,
               icon: Icons.info_outline_rounded,
               color: Palette.success,
@@ -350,6 +366,31 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Enabling reminders needs the Android 13+ runtime grant first; a denial
+  /// leaves the toggle off and explains where to re-enable it.
+  Future<void> _setReminders(
+    WidgetRef ref,
+    BuildContext context,
+    bool value,
+  ) async {
+    if (value) {
+      final granted = await ref
+          .read(releaseReminderServiceProvider)
+          .requestPermission();
+      if (!granted) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(context.l10n.settingsNotificationsDenied)),
+          );
+        }
+        return;
+      }
+    }
+    await ref
+        .read(settingsControllerProvider.notifier)
+        .setRemindWishlist(value);
   }
 
   Future<void> _open(BuildContext context, String url) async {

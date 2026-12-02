@@ -7,6 +7,7 @@ import 'core/theme/app_theme.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'router.dart';
 import 'state/providers.dart';
+import 'state/reminders.dart';
 import 'ui/widgets/state_views.dart';
 
 class OyunRadarApp extends ConsumerWidget {
@@ -16,6 +17,16 @@ class OyunRadarApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsControllerProvider);
     final online = ref.watch(isOnlineProvider);
+    // Activates the reminder sync provider and routes notification taps.
+    ref.watch(reminderSyncProvider);
+    final reminders = ref.watch(releaseReminderServiceProvider);
+    reminders.onOpenGame = (slug) {
+      ref.read(appRouterProvider).go('/game/$slug');
+    };
+    // Deferred: a cold-start tap must not navigate mid-build.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      reminders.flushPending();
+    });
 
     return MaterialApp.router(
       title: AppConfig.appName,

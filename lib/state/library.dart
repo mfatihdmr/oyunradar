@@ -98,8 +98,12 @@ class LibraryController extends Notifier<LibraryState> {
   }
 
   /// Persists the snapshot so the library can be drawn without the network.
-  Future<void> _saveSnapshot(GameSummary game) =>
-      _store.putSnapshot(game.toSnapshot()).then((_) => _remember(game));
+  /// The first save also stamps the add date used by the yearly recap.
+  Future<void> _saveSnapshot(GameSummary game) async {
+    await _store.putSnapshot(game.toSnapshot());
+    await _store.markLibraryAdded(game.slug);
+    _remember(game);
+  }
 
   Future<bool> toggleLiked(GameSummary game) async {
     await _saveSnapshot(game);

@@ -843,6 +843,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsComingSoonAlertsHint => 'İstek listendeki bir oyunun çıkış tarihi yaklaşınca yerel hatırlatma kurar.';
 
   @override
+  String get settingsNotificationsDenied => 'OyunRadar için bildirimler kapalı. Çıkış hatırlatmaları için Android ayarlarından bildirimleri açın.';
+
+  @override
+  String get reminderNotificationBody => 'İstek listendeki bir oyun yayında.';
+
+  @override
   String get settingsAbout => 'Hakkında';
 
   @override
@@ -886,6 +892,63 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rewardedUnlocked => 'Reklamlar 3 gün boyunca gizlendi';
+
+  @override
+  String get wrappedMenu => 'Yıllık özet';
+
+  @override
+  String wrappedTitle(int year) {
+    return '$year yılının özeti';
+  }
+
+  @override
+  String get wrappedSubtitle => 'Cihazındaki kütüphaneden istatistikler';
+
+  @override
+  String get wrappedShare => 'Özeti paylaş';
+
+  @override
+  String get wrappedEmptyTitle => 'Burada henüz bir şey yok';
+
+  @override
+  String get wrappedEmptyHint => 'Bu yıl kütüphanene eklediğin oyunlar özetinde görünür.';
+
+  @override
+  String get wrappedStatAdded => 'Eklenen';
+
+  @override
+  String get wrappedStatPlayed => 'Oynanan';
+
+  @override
+  String get wrappedStatWishlist => 'İstek listesi';
+
+  @override
+  String get wrappedStatRated => 'Puanlanan';
+
+  @override
+  String get wrappedAvgLength => 'Ort. oyun süresi';
+
+  @override
+  String wrappedHours(String hours) {
+    return '$hours sa';
+  }
+
+  @override
+  String get wrappedTopGenres => 'En çok tür';
+
+  @override
+  String get wrappedTopPlatforms => 'En çok platform';
+
+  @override
+  String get wrappedFavorite => 'En yüksek puanladığın';
+
+  @override
+  String get wrappedCritical => 'En yüksek puanlı';
+
+  @override
+  String wrappedShareHeading(int year) {
+    return '$year OyunRadar özetim';
+  }
 
   @override
   String get commonError => 'Hata';

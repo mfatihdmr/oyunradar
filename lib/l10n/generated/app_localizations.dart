@@ -1589,6 +1589,18 @@ abstract class AppLocalizations {
   /// **'Turns on a local reminder when a wishlisted game gets close to release.'**
   String get settingsComingSoonAlertsHint;
 
+  /// No description provided for @settingsNotificationsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.'**
+  String get settingsNotificationsDenied;
+
+  /// No description provided for @reminderNotificationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A game on your wishlist is out now.'**
+  String get reminderNotificationBody;
+
   /// No description provided for @settingsAbout.
   ///
   /// In en, this message translates to:
@@ -1678,6 +1690,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ads are hidden for 3 days'**
   String get rewardedUnlocked;
+
+  /// No description provided for @wrappedMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly recap'**
+  String get wrappedMenu;
+
+  /// No description provided for @wrappedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {year} recap'**
+  String wrappedTitle(int year);
+
+  /// No description provided for @wrappedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats from your on-device library'**
+  String get wrappedSubtitle;
+
+  /// No description provided for @wrappedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share recap'**
+  String get wrappedShare;
+
+  /// No description provided for @wrappedEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get wrappedEmptyTitle;
+
+  /// No description provided for @wrappedEmptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Games you save to your library this year will show up in your recap.'**
+  String get wrappedEmptyHint;
+
+  /// No description provided for @wrappedStatAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get wrappedStatAdded;
+
+  /// No description provided for @wrappedStatPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Played'**
+  String get wrappedStatPlayed;
+
+  /// No description provided for @wrappedStatWishlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Wishlist'**
+  String get wrappedStatWishlist;
+
+  /// No description provided for @wrappedStatRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated'**
+  String get wrappedStatRated;
+
+  /// No description provided for @wrappedAvgLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg. game length'**
+  String get wrappedAvgLength;
+
+  /// No description provided for @wrappedHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String wrappedHours(String hours);
+
+  /// No description provided for @wrappedTopGenres.
+  ///
+  /// In en, this message translates to:
+  /// **'Top genres'**
+  String get wrappedTopGenres;
+
+  /// No description provided for @wrappedTopPlatforms.
+  ///
+  /// In en, this message translates to:
+  /// **'Top platforms'**
+  String get wrappedTopPlatforms;
+
+  /// No description provided for @wrappedFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Your highest rated'**
+  String get wrappedFavorite;
+
+  /// No description provided for @wrappedCritical.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rated'**
+  String get wrappedCritical;
+
+  /// No description provided for @wrappedShareHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'My {year} OyunRadar recap'**
+  String wrappedShareHeading(int year);
 
   /// No description provided for @commonError.
   ///

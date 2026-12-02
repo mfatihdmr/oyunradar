@@ -158,6 +158,19 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
                     onSelected: (value) => _onMenu(value, state),
                     itemBuilder:
                         (context) => [
+                          PopupMenuItem(
+                            value: 'wrapped',
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.auto_awesome_outlined,
+                                  size: 18,
+                                ),
+                                const SizedBox(width: 10),
+                                Text(l10n.wrappedMenu),
+                              ],
+                            ),
+                          ),
                           if (tab == LibraryTab.history)
                             PopupMenuItem(
                               value: 'clearHistory',
@@ -211,6 +224,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen>
 
   Future<void> _onMenu(String value, LibraryState state) async {
     final l10n = context.l10n;
+    if (value == 'wrapped') {
+      context.push('/wrapped');
+      return;
+    }
     if (value.startsWith('sort:')) {
       final name = value.split(':').last;
       ref.read(librarySortProvider.notifier).state = LibrarySort.values

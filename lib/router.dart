@@ -14,6 +14,7 @@ import 'ui/screens/reviews_screen.dart';
 import 'ui/screens/search_screen.dart';
 import 'ui/screens/settings_screen.dart';
 import 'ui/screens/shell_screen.dart';
+import 'ui/screens/wrapped_screen.dart';
 
 class GalleryArgs {
   const GalleryArgs({
@@ -103,6 +104,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
                 ),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/wrapped',
+        builder: (_, __) => const WrappedScreen(),
       ),
       GoRoute(
         path: '/reviews',

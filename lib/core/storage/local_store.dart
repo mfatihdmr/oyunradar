@@ -27,9 +27,11 @@ class LocalStore {
   static const _kNotes = 'library.notes';
   static const _kHistory = 'library.history';
   static const _kSnapshots = 'library.snapshots';
+  static const _kAddedAts = 'library.addedAts';
   static const _kSearchHistory = 'search.history';
   static const _kPremiumUntil = 'entitlements.premiumUntil';
   static const _kFirstLaunch = 'meta.firstLaunch';
+  static const _kScheduledReminders = 'notifications.scheduledReminders';
 
   // ---- settings ----
 
@@ -225,6 +227,30 @@ class LocalStore {
 
   Future<void> clearHistory() => _prefs.remove(_kHistory);
 
+  // ---- library add dates (slug -> epoch millis of first save) ----
+
+  /// Powers the yearly recap. Kept separately from snapshots so the date
+  /// survives snapshot eviction and is not rewritten on every interaction.
+  Map<String, int> get addedAts {
+    final raw = _prefs.getString(_kAddedAts);
+    if (raw == null) return const {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return decoded.map(
+          (key, value) => MapEntry('$key', (value as num).toInt()),
+        );
+      }
+    } catch (_) {}
+    return const {};
+  }
+
+  Future<void> markLibraryAdded(String slug) async {
+    final map = Map<String, int>.from(addedAts);
+    map.putIfAbsent(slug, () => DateTime.now().millisecondsSinceEpoch);
+    await _prefs.setString(_kAddedAts, jsonEncode(map));
+  }
+
   // ---- search history ----
 
   List<String> get searchHistory =>
@@ -251,6 +277,27 @@ class LocalStore {
   }
 
   Future<void> clearSearchHistory() => _prefs.remove(_kSearchHistory);
+
+  // ---- scheduled release reminders (slug -> fire time millis) ----
+
+  /// Mirrors what [ReleaseReminderService] has actually scheduled so a later
+  /// sync can cancel stale entries without tracking plugin state.
+  Map<String, int> get scheduledReminders {
+    final raw = _prefs.getString(_kScheduledReminders);
+    if (raw == null) return const {};
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is Map) {
+        return decoded.map(
+          (key, value) => MapEntry('$key', (value as num).toInt()),
+        );
+      }
+    } catch (_) {}
+    return const {};
+  }
+
+  Future<void> setScheduledReminders(Map<String, int> value) =>
+      _prefs.setString(_kScheduledReminders, jsonEncode(value));
 
   // ---- entitlements (rewarded ad unlocks) ----
 
@@ -280,6 +327,7 @@ class LocalStore {
       _kRatings,
       _kNotes,
       _kSnapshots,
+      _kAddedAts,
     ]) {
       await _prefs.remove(key);
     }

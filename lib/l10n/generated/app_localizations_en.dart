@@ -843,6 +843,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsComingSoonAlertsHint => 'Turns on a local reminder when a wishlisted game gets close to release.';
 
   @override
+  String get settingsNotificationsDenied => 'Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.';
+
+  @override
+  String get reminderNotificationBody => 'A game on your wishlist is out now.';
+
+  @override
   String get settingsAbout => 'About';
 
   @override
@@ -886,6 +892,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rewardedUnlocked => 'Ads are hidden for 3 days';
+
+  @override
+  String get wrappedMenu => 'Yearly recap';
+
+  @override
+  String wrappedTitle(int year) {
+    return 'Your $year recap';
+  }
+
+  @override
+  String get wrappedSubtitle => 'Stats from your on-device library';
+
+  @override
+  String get wrappedShare => 'Share recap';
+
+  @override
+  String get wrappedEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get wrappedEmptyHint => 'Games you save to your library this year will show up in your recap.';
+
+  @override
+  String get wrappedStatAdded => 'Added';
+
+  @override
+  String get wrappedStatPlayed => 'Played';
+
+  @override
+  String get wrappedStatWishlist => 'Wishlist';
+
+  @override
+  String get wrappedStatRated => 'Rated';
+
+  @override
+  String get wrappedAvgLength => 'Avg. game length';
+
+  @override
+  String wrappedHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String get wrappedTopGenres => 'Top genres';
+
+  @override
+  String get wrappedTopPlatforms => 'Top platforms';
+
+  @override
+  String get wrappedFavorite => 'Your highest rated';
+
+  @override
+  String get wrappedCritical => 'Highest rated';
+
+  @override
+  String wrappedShareHeading(int year) {
+    return 'My $year OyunRadar recap';
+  }
 
   @override
   String get commonError => 'Error';

@@ -53,6 +53,7 @@ class AppSettings {
     this.highResImages = false,
     this.adsEnabled = AppConfig.adsEnabledByDefault,
     this.premiumActive = false,
+    this.remindWishlist = false,
   });
 
   final ThemeMode themeMode;
@@ -61,6 +62,7 @@ class AppSettings {
   final bool highResImages;
   final bool adsEnabled;
   final bool premiumActive;
+  final bool remindWishlist;
 
   bool get adsVisible => AppConfig.adsSupported && adsEnabled && !premiumActive;
 
@@ -75,6 +77,7 @@ class AppSettings {
     bool? highResImages,
     bool? adsEnabled,
     bool? premiumActive,
+    bool? remindWishlist,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     locale: clearLocale ? null : (locale ?? this.locale),
@@ -82,6 +85,7 @@ class AppSettings {
     highResImages: highResImages ?? this.highResImages,
     adsEnabled: adsEnabled ?? this.adsEnabled,
     premiumActive: premiumActive ?? this.premiumActive,
+    remindWishlist: remindWishlist ?? this.remindWishlist,
   );
 }
 
@@ -100,6 +104,7 @@ class SettingsController extends Notifier<AppSettings> {
       highResImages: store.highResImages,
       adsEnabled: store.adsEnabled,
       premiumActive: store.premiumActive,
+      remindWishlist: store.remindWishlist,
     );
     _schedulePremiumExpiry(settings.premiumActive);
     return settings;
@@ -153,6 +158,11 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setAdsEnabled(bool value) async {
     state = state.copyWith(adsEnabled: value);
     await _store.setAdsEnabled(value);
+  }
+
+  Future<void> setRemindWishlist(bool value) async {
+    state = state.copyWith(remindWishlist: value);
+    await _store.setRemindWishlist(value);
   }
 
   /// Rewarded ads buy an ad-free window; refresh both the flag and storage.
