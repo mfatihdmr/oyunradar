@@ -19,6 +19,8 @@ The following data stays on your device in local storage:
 - Your personal ratings and notes
 - Search history and app preferences (theme, language, filters)
 - An offline cache of catalogue data from RAWG (clearable in Settings)
+- Release reminders for wishlisted games, scheduled locally on your device
+  (no data is sent anywhere to create or deliver them)
 
 Use **Settings > Reset library** to remove library and history data, **Settings >
 Clear cache** to remove cached catalogue data, or uninstall the app to remove
@@ -60,8 +62,10 @@ You can:
 
 ## 5. Permissions
 
-The app requests **internet access** in its Android manifest. The AdMob SDK may
-also use the device advertising ID where permitted. The app never requests
+The app requests **internet access** in its Android manifest and, if you
+enable wishlist release reminders, the **notification permission** used to
+schedule those local alerts. The AdMob SDK may also use the device advertising
+ID where permitted. The app never requests
 location, camera, contacts, microphone, or storage permissions. Video trailers
 play inside the app and do not access your camera or microphone.
 
