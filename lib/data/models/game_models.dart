@@ -114,7 +114,9 @@ class GameSummary implements GameSummaryLike {
 
   /// ESRB Mature/Adult only; used by the kid-safe switch in settings.
   @override
-  bool get isMature => esrbRating?.isMature ?? false;
+  bool get isMature =>
+      (esrbRating?.isMature ?? false) ||
+      tags.any((tag) => _matureTagSlugs.contains(tag.slug));
 
   bool get hasArt => backgroundImage != null;
 
@@ -224,6 +226,20 @@ class GameSummary implements GameSummaryLike {
     return text.startsWith('#') ? text : '#$text';
   }
 }
+
+/// RAWG tags that mark adult content even when no ESRB rating exists; most
+/// uncensored releases ship `esrb_rating: null`, so tags carry the signal.
+const _matureTagSlugs = {
+  'nsfw',
+  'nudity',
+  'sexual-content',
+  'hentai',
+  'khentai',
+  'eroge',
+  'ieroge',
+  'ecchi',
+  'adult',
+};
 
 /// `/games/{id}` detail. The live payload does NOT embed screenshots, movies,
 /// reviews, achievements or collections — only `*_count` scalars — so those
