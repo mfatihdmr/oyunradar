@@ -3,7 +3,7 @@
 Game discovery app for Android built on Flutter and the RAWG video game database.
 Browse the catalogue, search, filter, read reviews and achievements, and keep a
 local library of favourites, wishlist, played games and history. Turkish and
-English ship in the box; AdMob (banner, interstitial, rewarded) funds it.
+English ship in the box; AdMob (banner, interstitial) funds it.
 
 ---
 
@@ -14,7 +14,7 @@ lib/
   main.dart              binding, orientation lock, async init, provider overrides
   app.dart               MaterialApp.router + TestHarness
   router.dart            go_router: 5 shell tabs + /games, /game/:idOrSlug, /gallery, /reviews
-  ads/                   AdMob initialisation, banner / interstitial / rewarded slots
+  ads/                   AdMob initialisation, banner / interstitial slots
   core/
     config/              AppConfig — every --dart-define switch lives here
     network/             RawgClient (dio + queue + cache), ResponseCache, ApiException
@@ -95,7 +95,6 @@ All of them are `--dart-define` values read in `lib/core/config/app_config.dart`
 | `ADMOB_BANNER` | Bottom banner unit | Google test id |
 | `ADMOB_INLINE` | Medium-rectangle banner between content rows | Google test id |
 | `ADMOB_INTERSTITIAL` | Interstitial unit | Google test id |
-| `ADMOB_REWARDED` | Rewarded unit ("hide ads for 3 days") | Google test id |
 | `SUPPORT_EMAIL` | Settings → support (`mailto:`) | empty |
 | `PRIVACY_POLICY_URL` | Settings → privacy policy | empty |
 | `TERMS_URL` | Settings → terms | empty |
@@ -113,7 +112,6 @@ flutter build appbundle --release \
   --dart-define=ADMOB_BANNER=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ \
   --dart-define=ADMOB_INLINE=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ \
   --dart-define=ADMOB_INTERSTITIAL=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ \
-  --dart-define=ADMOB_REWARDED=ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ \
   --dart-define=SUPPORT_EMAIL=support@example.com \
   --dart-define=PRIVACY_POLICY_URL=https://example.com/privacy \
   --dart-define=TERMS_URL=https://example.com/terms \
@@ -159,10 +157,9 @@ keytool -genkeypair -v -keystore android/keystores/oyunradar.jks \
 | Banner | Bottom of every shell tab | Adaptive anchored size, rebuilt on rotation |
 | Inline banner | Medium-rectangle slots on Explore, in the library list and on the detail screen | Loaded per slot, disposed with the widget |
 | Interstitial | Leaving a game detail screen | At most once per 4 minutes and once per 4 detail views |
-| Rewarded | Settings → "Hide ads" | Grants a 3-day ad-free window, stackable |
 
-Ads disappear entirely when the user turns the switch off in Settings, when the
-rewarded window is active, or in low-data mode.
+Ads disappear entirely when the user turns the switch off in Settings or in
+low-data mode.
 
 ## 5. Localisation
 
@@ -234,14 +231,14 @@ touch Google's servers, so they are done by hand:
    `X-Cache: HIT` on a repeated request.
 2. Create the upload keystore and `android/keystore.properties`.
 3. In AdMob create the app plus an anchored banner, a medium-rectangle inline
-   banner, an interstitial and a rewarded unit; record all ids.
+   banner and an interstitial unit; record all ids.
 4. Build the release bundle with every `--dart-define` filled in, then check
    `AppConfig.usingTestAds` is false and `AppConfig.releaseIssues` is empty at
    runtime.
 5. Upload the AAB to Play Console internal testing; install on a real device and
    verify search, detail, gallery, trailer playback, library persistence across a
-   restart, the personalised shelf, review platform filters, language switching,
-   consent/privacy options and the rewarded ad.
+   restart, the personalised shelf, review platform filters, language switching
+   and consent/privacy options.
 6. Play Console store listing: title, short and full description, screenshots
    taken from the running app, category (**Tools**, subject to the current Play
    Console options — the app discovers and tracks games rather than being one),

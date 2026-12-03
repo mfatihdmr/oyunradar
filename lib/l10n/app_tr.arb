@@ -261,6 +261,8 @@
   "settingsNotifications": "Hatırlatmalar",
   "settingsComingSoonAlerts": "İstek listemdeki oyunlar çıkınca hatırlat",
   "settingsComingSoonAlertsHint": "İstek listendeki bir oyunun çıkış tarihi yaklaşınca yerel hatırlatma kurar.",
+  "settingsHideMature": "Yetişkin oyunları gizle",
+  "settingsHideMatureHint": "Mağazanın derecelendirme sağladığı Mature veya +18 oyunları katalog listelerinde gizler.",
   "settingsNotificationsDenied": "OyunRadar için bildirimler kapalı. Çıkış hatırlatmaları için Android ayarlarından bildirimleri açın.",
   "reminderNotificationBody": "İstek listendeki bir oyun yayında.",
   "settingsAbout": "Hakkında",
@@ -274,11 +276,6 @@
   "settingsLegalNote": "Oyun verileri, görseller ve fragmanlar RAWG.io tarafından sağlanır. OyunRadar bağımsız bir istemcidir ve hiçbir oyun yayıncısıyla ilişkili değildir.",
 
   "adLabel": "Reklam",
-  "removeAds": "Reklamsız sürüm",
-  "removeAdsBody": "OyunRadar reklamlar sayesinde ücretsiz. Bir reklam izleyerek 3 gün reklamsız kullanabilirsin.",
-  "rewardedTitle": "Kısa bir reklam izle",
-  "rewardedBody": "Kısa bir reklam izle, 3 gün boyunca reklamsız kullan.",
-  "rewardedUnlocked": "Reklamlar 3 gün boyunca gizlendi",
 
   "wrappedMenu": "Yıllık özet",
   "wrappedTitle": "{year} yılının özeti",

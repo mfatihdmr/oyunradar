@@ -843,6 +843,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsComingSoonAlertsHint => 'Turns on a local reminder when a wishlisted game gets close to release.';
 
   @override
+  String get settingsHideMature => 'Hide mature games';
+
+  @override
+  String get settingsHideMatureHint => 'Hides games rated Mature or Adults Only from catalogue lists when the store provides a rating.';
+
+  @override
   String get settingsNotificationsDenied => 'Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.';
 
   @override
@@ -877,21 +883,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adLabel => 'Advertisement';
-
-  @override
-  String get removeAds => 'Remove ads';
-
-  @override
-  String get removeAdsBody => 'OyunRadar stays free because of ads. Watching one ad hides them for 3 days.';
-
-  @override
-  String get rewardedTitle => 'Watch a short ad';
-
-  @override
-  String get rewardedBody => 'Watch one short ad and hide ads for 3 days.';
-
-  @override
-  String get rewardedUnlocked => 'Ads are hidden for 3 days';
 
   @override
   String get wrappedMenu => 'Yearly recap';

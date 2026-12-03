@@ -279,6 +279,8 @@
   "settingsNotifications": "Reminders",
   "settingsComingSoonAlerts": "Notify about my wishlist releases",
   "settingsComingSoonAlertsHint": "Turns on a local reminder when a wishlisted game gets close to release.",
+  "settingsHideMature": "Hide mature games",
+  "settingsHideMatureHint": "Hides games rated Mature or Adults Only from catalogue lists when the store provides a rating.",
   "settingsNotificationsDenied": "Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.",
   "reminderNotificationBody": "A game on your wishlist is out now.",
   "settingsAbout": "About",
@@ -292,11 +294,6 @@
   "settingsLegalNote": "Game data, images and trailers are provided by RAWG.io. OyunRadar is an independent client and is not affiliated with any game publisher.",
 
   "adLabel": "Advertisement",
-  "removeAds": "Remove ads",
-  "removeAdsBody": "OyunRadar stays free because of ads. Watching one ad hides them for 3 days.",
-  "rewardedTitle": "Watch a short ad",
-  "rewardedBody": "Watch one short ad and hide ads for 3 days.",
-  "rewardedUnlocked": "Ads are hidden for 3 days",
 
   "wrappedMenu": "Yearly recap",
   "wrappedTitle": "Your {year} recap",

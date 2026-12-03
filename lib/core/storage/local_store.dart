@@ -20,6 +20,7 @@ class LocalStore {
   static const _kHighRes = 'settings.highResImages';
   static const _kAdsEnabled = 'settings.adsEnabled';
   static const _kRemindWishlist = 'settings.remindWishlist';
+  static const _kHideMature = 'settings.hideMature';
   static const _kFavourites = 'library.favourites';
   static const _kWishlist = 'library.wishlist';
   static const _kPlayed = 'library.played';
@@ -29,7 +30,6 @@ class LocalStore {
   static const _kSnapshots = 'library.snapshots';
   static const _kAddedAts = 'library.addedAts';
   static const _kSearchHistory = 'search.history';
-  static const _kPremiumUntil = 'entitlements.premiumUntil';
   static const _kFirstLaunch = 'meta.firstLaunch';
   static const _kScheduledReminders = 'notifications.scheduledReminders';
 
@@ -60,6 +60,10 @@ class LocalStore {
   bool get remindWishlist => _prefs.getBool(_kRemindWishlist) ?? false;
   Future<void> setRemindWishlist(bool value) =>
       _prefs.setBool(_kRemindWishlist, value);
+
+  /// Catalogue-wide mature-content filter; defaults on for a general audience.
+  bool get hideMature => _prefs.getBool(_kHideMature) ?? true;
+  Future<void> setHideMature(bool value) => _prefs.setBool(_kHideMature, value);
 
   DateTime? get firstLaunch {
     final raw = _prefs.getInt(_kFirstLaunch);
@@ -299,25 +303,6 @@ class LocalStore {
   Future<void> setScheduledReminders(Map<String, int> value) =>
       _prefs.setString(_kScheduledReminders, jsonEncode(value));
 
-  // ---- entitlements (rewarded ad unlocks) ----
-
-  DateTime? get premiumUntil {
-    final raw = _prefs.getInt(_kPremiumUntil);
-    return raw == null ? null : DateTime.fromMillisecondsSinceEpoch(raw);
-  }
-
-  bool get premiumActive {
-    final until = premiumUntil;
-    return until != null && until.isAfter(DateTime.now());
-  }
-
-  Future<void> grantPremium(Duration duration) async {
-    final base = premiumActive ? premiumUntil! : DateTime.now();
-    await _prefs.setInt(
-      _kPremiumUntil,
-      base.add(duration).millisecondsSinceEpoch,
-    );
-  }
 
   Future<void> resetLibrary() async {
     for (final key in [

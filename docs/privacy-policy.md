@@ -44,8 +44,8 @@ https://rawg.io/privacy-policy
 
 ## 4. Advertising (Google AdMob)
 
-Ads are served by Google AdMob (Google Mobile Ads SDK), including banner,
-interstitial and rewarded formats. The SDK may use:
+Ads are served by Google AdMob (Google Mobile Ads SDK), including banner and
+interstitial formats. The SDK may use:
 
 - A cookie-like advertising identifier
 - Approximate location (country-level)

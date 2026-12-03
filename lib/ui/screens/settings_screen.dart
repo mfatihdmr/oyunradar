@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../ads/ad_service.dart';
 import '../../ads/ad_widgets.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
@@ -129,6 +128,13 @@ class SettingsScreen extends ConsumerWidget {
                     }
                   },
                 ),
+                SwitchListTile(
+                  title: Text(l10n.settingsHideMature),
+                  subtitle: Text(l10n.settingsHideMatureHint),
+                  secondary: const Icon(Icons.child_friendly_outlined),
+                  value: settings.hideMature,
+                  onChanged: controller.setHideMature,
+                ),
               ],
             ),
             const SizedBox(height: 14),
@@ -183,10 +189,6 @@ class SettingsScreen extends ConsumerWidget {
                       }
                     },
                   ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  child: _RemoveAdsRow(premiumActive: settings.premiumActive),
-                ),
               ],
             ),
             const SizedBox(height: 14),
@@ -516,120 +518,6 @@ class _SegmentedChoice<T> extends StatelessWidget {
           onSelectionChanged: (value) => onChanged(value.first),
         );
       },
-    );
-  }
-}
-
-class _RemoveAdsRow extends ConsumerStatefulWidget {
-  const _RemoveAdsRow({required this.premiumActive});
-
-  final bool premiumActive;
-
-  @override
-  ConsumerState<_RemoveAdsRow> createState() => _RemoveAdsRowState();
-}
-
-class _RemoveAdsRowState extends ConsumerState<_RemoveAdsRow> {
-  bool _busy = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final accent = widget.premiumActive ? Palette.success : Palette.gold;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            accent.withValues(alpha: context.isDark ? 0.16 : 0.12),
-            Palette.accent.withValues(alpha: context.isDark ? 0.1 : 0.06),
-          ],
-        ),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: accent.withValues(alpha: 0.28)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              AppIconBadge(
-                icon:
-                    widget.premiumActive
-                        ? Icons.verified_rounded
-                        : Icons.play_circle_outline_rounded,
-                color: accent,
-                solid: true,
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      widget.premiumActive
-                          ? l10n.rewardedUnlocked
-                          : l10n.removeAds,
-                      style: context.texts.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      l10n.rewardedBody,
-                      style: context.texts.bodySmall?.copyWith(
-                        color: context.colors.onSurfaceVariant,
-                        height: 1.35,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          if (!widget.premiumActive) ...[
-            const SizedBox(height: 14),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton.tonalIcon(
-                onPressed: _busy ? null : _request,
-                icon:
-                    _busy
-                        ? const SizedBox(
-                          width: 17,
-                          height: 17,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                        : const Icon(Icons.play_arrow_rounded),
-                label: Text(l10n.rewardedTitle),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Future<void> _request() async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    final service = ref.read(adServiceProvider);
-    final earned = await service.showRewardedForAdFree();
-    if (earned) {
-      await ref
-          .read(settingsControllerProvider.notifier)
-          .grantAdFree(AdService.adFreeReward);
-    }
-    if (!mounted) return;
-    setState(() => _busy = false);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          earned ? context.l10n.rewardedUnlocked : context.l10n.errorNetwork,
-        ),
-      ),
     );
   }
 }

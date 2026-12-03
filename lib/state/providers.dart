@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,7 +18,12 @@ final rawgClientProvider = Provider<RawgClient>(
 );
 
 final rawgRepositoryProvider = Provider<RawgRepository>(
-  (ref) => RawgRepository(ref.watch(rawgClientProvider)),
+  (ref) => RawgRepository(
+    ref.watch(rawgClientProvider),
+    hideMature: ref.watch(
+      settingsControllerProvider.select((s) => s.hideMature),
+    ),
+  ),
 );
 
 // ---------------------------------------------------------------- connectivity
@@ -52,8 +55,8 @@ class AppSettings {
     this.lowData = false,
     this.highResImages = false,
     this.adsEnabled = AppConfig.adsEnabledByDefault,
-    this.premiumActive = false,
     this.remindWishlist = false,
+    this.hideMature = true,
   });
 
   final ThemeMode themeMode;
@@ -61,10 +64,12 @@ class AppSettings {
   final bool lowData;
   final bool highResImages;
   final bool adsEnabled;
-  final bool premiumActive;
   final bool remindWishlist;
 
-  bool get adsVisible => AppConfig.adsSupported && adsEnabled && !premiumActive;
+  /// Catalogue-wide ESRB Mature/Adults-Only filter.
+  final bool hideMature;
+
+  bool get adsVisible => AppConfig.adsSupported && adsEnabled;
 
   /// Grid art is 200 px, cards 640 px; "high" only matters on tablets.
   int get imageWidth => lowData ? 200 : (highResImages ? 1280 : 640);
@@ -76,53 +81,34 @@ class AppSettings {
     bool? lowData,
     bool? highResImages,
     bool? adsEnabled,
-    bool? premiumActive,
     bool? remindWishlist,
+    bool? hideMature,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     locale: clearLocale ? null : (locale ?? this.locale),
     lowData: lowData ?? this.lowData,
     highResImages: highResImages ?? this.highResImages,
     adsEnabled: adsEnabled ?? this.adsEnabled,
-    premiumActive: premiumActive ?? this.premiumActive,
     remindWishlist: remindWishlist ?? this.remindWishlist,
+    hideMature: hideMature ?? this.hideMature,
   );
 }
 
 class SettingsController extends Notifier<AppSettings> {
   LocalStore get _store => ref.read(localStoreProvider);
-  Timer? _premiumTimer;
 
   @override
   AppSettings build() {
     final store = ref.watch(localStoreProvider);
-    ref.onDispose(() => _premiumTimer?.cancel());
-    final settings = AppSettings(
+    return AppSettings(
       themeMode: _themeFromCode(store.themeMode),
       locale: store.localeCode == null ? null : Locale(store.localeCode!),
       lowData: store.lowDataMode,
       highResImages: store.highResImages,
       adsEnabled: store.adsEnabled,
-      premiumActive: store.premiumActive,
       remindWishlist: store.remindWishlist,
+      hideMature: store.hideMature,
     );
-    _schedulePremiumExpiry(settings.premiumActive);
-    return settings;
-  }
-
-  void _schedulePremiumExpiry(bool active) {
-    _premiumTimer?.cancel();
-    _premiumTimer = null;
-    final until = _store.premiumUntil;
-    if (!active || until == null) return;
-    final remaining = until.difference(DateTime.now());
-    if (remaining <= Duration.zero) {
-      state = state.copyWith(premiumActive: false);
-      return;
-    }
-    _premiumTimer = Timer(remaining, () {
-      state = state.copyWith(premiumActive: false);
-    });
   }
 
   static ThemeMode _themeFromCode(String code) => switch (code) {
@@ -165,12 +151,9 @@ class SettingsController extends Notifier<AppSettings> {
     await _store.setRemindWishlist(value);
   }
 
-  /// Rewarded ads buy an ad-free window; refresh both the flag and storage.
-  Future<void> grantAdFree(Duration duration) async {
-    await _store.grantPremium(duration);
-    final active = _store.premiumActive;
-    state = state.copyWith(premiumActive: active);
-    _schedulePremiumExpiry(active);
+  Future<void> setHideMature(bool value) async {
+    state = state.copyWith(hideMature: value);
+    await _store.setHideMature(value);
   }
 }
 

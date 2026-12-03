@@ -843,6 +843,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsComingSoonAlertsHint => 'İstek listendeki bir oyunun çıkış tarihi yaklaşınca yerel hatırlatma kurar.';
 
   @override
+  String get settingsHideMature => 'Yetişkin oyunları gizle';
+
+  @override
+  String get settingsHideMatureHint => 'Mağazanın derecelendirme sağladığı Mature veya +18 oyunları katalog listelerinde gizler.';
+
+  @override
   String get settingsNotificationsDenied => 'OyunRadar için bildirimler kapalı. Çıkış hatırlatmaları için Android ayarlarından bildirimleri açın.';
 
   @override
@@ -877,21 +883,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get adLabel => 'Reklam';
-
-  @override
-  String get removeAds => 'Reklamsız sürüm';
-
-  @override
-  String get removeAdsBody => 'OyunRadar reklamlar sayesinde ücretsiz. Bir reklam izleyerek 3 gün reklamsız kullanabilirsin.';
-
-  @override
-  String get rewardedTitle => 'Kısa bir reklam izle';
-
-  @override
-  String get rewardedBody => 'Kısa bir reklam izle, 3 gün boyunca reklamsız kullan.';
-
-  @override
-  String get rewardedUnlocked => 'Reklamlar 3 gün boyunca gizlendi';
 
   @override
   String get wrappedMenu => 'Yıllık özet';

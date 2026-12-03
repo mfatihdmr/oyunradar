@@ -1589,6 +1589,18 @@ abstract class AppLocalizations {
   /// **'Turns on a local reminder when a wishlisted game gets close to release.'**
   String get settingsComingSoonAlertsHint;
 
+  /// No description provided for @settingsHideMature.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide mature games'**
+  String get settingsHideMature;
+
+  /// No description provided for @settingsHideMatureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hides games rated Mature or Adults Only from catalogue lists when the store provides a rating.'**
+  String get settingsHideMatureHint;
+
   /// No description provided for @settingsNotificationsDenied.
   ///
   /// In en, this message translates to:
@@ -1660,36 +1672,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Advertisement'**
   String get adLabel;
-
-  /// No description provided for @removeAds.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove ads'**
-  String get removeAds;
-
-  /// No description provided for @removeAdsBody.
-  ///
-  /// In en, this message translates to:
-  /// **'OyunRadar stays free because of ads. Watching one ad hides them for 3 days.'**
-  String get removeAdsBody;
-
-  /// No description provided for @rewardedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch a short ad'**
-  String get rewardedTitle;
-
-  /// No description provided for @rewardedBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch one short ad and hide ads for 3 days.'**
-  String get rewardedBody;
-
-  /// No description provided for @rewardedUnlocked.
-  ///
-  /// In en, this message translates to:
-  /// **'Ads are hidden for 3 days'**
-  String get rewardedUnlocked;
 
   /// No description provided for @wrappedMenu.
   ///

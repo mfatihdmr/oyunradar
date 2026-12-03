@@ -139,28 +139,24 @@ void main() {
 
     expect(c.read(settingsControllerProvider).adsVisible, isTrue);
 
-    await c
-        .read(settingsControllerProvider.notifier)
-        .grantAdFree(const Duration(days: 3));
-    expect(c.read(settingsControllerProvider).adsVisible, isFalse);
-    expect(store.premiumActive, isTrue);
-
     await c.read(settingsControllerProvider.notifier).setAdsEnabled(false);
     expect(c.read(adsVisibleProvider), isFalse);
+    expect(store.adsEnabled, isFalse);
   });
 
-  test('an ad-free entitlement expires without restarting the app', () async {
+  test('the mature-content switch persists and defaults on', () async {
     final store = await openTestStore();
-    await store.grantPremium(const Duration(milliseconds: 80));
     final c = ProviderContainer(
       overrides: [localStoreProvider.overrideWithValue(store)],
     );
     addTearDown(c.dispose);
 
-    expect(c.read(settingsControllerProvider).premiumActive, isTrue);
-    await Future<void>.delayed(const Duration(milliseconds: 140));
-    expect(c.read(settingsControllerProvider).premiumActive, isFalse);
-    expect(c.read(adsVisibleProvider), isTrue);
+    expect(c.read(settingsControllerProvider).hideMature, isTrue);
+    await c
+        .read(settingsControllerProvider.notifier)
+        .setHideMature(false);
+    expect(store.hideMature, isFalse);
+    expect(c.read(settingsControllerProvider).hideMature, isFalse);
   });
 
   test('theme and language choices are persisted', () async {

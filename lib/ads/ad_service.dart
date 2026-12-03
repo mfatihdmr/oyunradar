@@ -10,15 +10,12 @@ class AdService {
 
   static const Duration interstitialGap = Duration(minutes: 4);
   static const int detailsBeforeInterstitial = 4;
-  static const Duration adFreeReward = Duration(days: 3);
 
   Future<void>? _initialization;
   bool _sdkReady = false;
   bool _privacyOptionsRequired = false;
   InterstitialAd? _interstitial;
   bool _interstitialLoading = false;
-  RewardedAd? _rewarded;
-  bool _rewardedLoading = false;
   DateTime _lastInterstitial = DateTime.fromMillisecondsSinceEpoch(0);
   int _detailViews = 0;
 
@@ -90,6 +87,9 @@ class AdService {
         ),
       );
       _sdkReady = true;
+      // Warm the first interstitial now; otherwise the 4th detail view would
+      // ask for a show while the ad is still loading and silently skip it.
+      unawaited(preloadInterstitial());
     } catch (error, stack) {
       _sdkReady = false;
       _initialization = null;
@@ -200,63 +200,8 @@ class AdService {
     }
   }
 
-  Future<bool> showRewardedForAdFree() async {
-    if (!_sdkReady) return false;
-    final cached = _rewarded;
-    if (cached != null) return _showRewarded(cached);
-    return _loadRewarded();
-  }
-
-  Future<bool> _loadRewarded() async {
-    if (_rewardedLoading) return false;
-    _rewardedLoading = true;
-    final completer = Completer<bool>();
-    try {
-      await RewardedAd.load(
-        adUnitId: AppConfig.admobRewarded,
-        request: const AdRequest(),
-        rewardedAdLoadCallback: RewardedAdLoadCallback(
-          onAdLoaded: (ad) async {
-            _rewarded = ad;
-            _rewardedLoading = false;
-            if (!completer.isCompleted) completer.complete(_showRewarded(ad));
-          },
-          onAdFailedToLoad: (_) {
-            _rewardedLoading = false;
-            if (!completer.isCompleted) completer.complete(false);
-          },
-        ),
-      );
-    } catch (_) {
-      _rewardedLoading = false;
-      if (!completer.isCompleted) completer.complete(false);
-    }
-    return completer.future;
-  }
-
-  Future<bool> _showRewarded(RewardedAd ad) {
-    final completer = Completer<bool>();
-    var earned = false;
-    ad.fullScreenContentCallback = FullScreenContentCallback<RewardedAd>(
-      onAdDismissedFullScreenContent: (shown) {
-        shown.dispose();
-        _rewarded = null;
-        if (!completer.isCompleted) completer.complete(earned);
-      },
-      onAdFailedToShowFullScreenContent: (shown, error) {
-        shown.dispose();
-        _rewarded = null;
-        if (!completer.isCompleted) completer.complete(false);
-      },
-    );
-    unawaited(ad.show(onUserEarnedReward: (_, __) => earned = true));
-    return completer.future;
-  }
-
   void dispose() {
     _interstitial?.dispose();
-    _rewarded?.dispose();
     _interstitial = null;
-    _rewarded = null;
   }
 }

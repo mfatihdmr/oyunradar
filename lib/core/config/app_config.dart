@@ -85,10 +85,6 @@ class AppConfig {
     'ADMOB_INTERSTITIAL',
     defaultValue: 'ca-app-pub-3940256099942544/1033173812',
   );
-  static const String admobRewarded = String.fromEnvironment(
-    'ADMOB_REWARDED',
-    defaultValue: 'ca-app-pub-3940256099942544/5224354914',
-  );
 
   static const _testAdmobPrefix = 'ca-app-pub-3940256099942544';
   static const _admobAppIdPattern = r'^ca-app-pub-\d{16}~\d{10}$';
@@ -104,7 +100,6 @@ class AppConfig {
     admobBanner,
     admobInline,
     admobInterstitial,
-    admobRewarded,
   ];
 
   static bool get hasProductionAds =>

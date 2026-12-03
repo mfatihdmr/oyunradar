@@ -10,7 +10,7 @@ void main() {
       expect(store.localeCode, isNull);
       expect(store.lowDataMode, isFalse);
       expect(store.adsEnabled, isTrue, reason: 'ads fund the app by default');
-      expect(store.premiumActive, isFalse);
+      expect(store.hideMature, isTrue, reason: 'mature content is hidden by default');
     });
 
     test('records the first launch once', () async {
@@ -152,30 +152,6 @@ void main() {
         expect(store.searchHistory.first, 'term-14');
       },
     );
-  });
-
-  group('rewarded entitlements', () {
-    test('a granted window stacks while still active', () async {
-      final store = await openTestStore();
-      await store.grantPremium(const Duration(days: 3));
-      final first = store.premiumUntil!;
-      expect(store.premiumActive, isTrue);
-
-      await store.grantPremium(const Duration(days: 3));
-      expect(store.premiumUntil!.difference(first), const Duration(days: 3));
-    });
-
-    test('an expired window restarts from now', () async {
-      final store = await openTestStore({
-        'entitlements.premiumUntil':
-            DateTime.now()
-                .subtract(const Duration(days: 10))
-                .millisecondsSinceEpoch,
-      });
-      expect(store.premiumActive, isFalse);
-      await store.grantPremium(const Duration(days: 3));
-      expect(store.premiumUntil!.difference(DateTime.now()).inDays, 2);
-    });
   });
 
   group('resetLibrary', () {

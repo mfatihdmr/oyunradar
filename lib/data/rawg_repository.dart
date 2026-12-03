@@ -25,9 +25,13 @@ import 'models/references.dart';
 enum CatalogueEntity { platform, genre, tag, store, developer, publisher }
 
 class RawgRepository {
-  RawgRepository(this._client);
+  RawgRepository(this._client, {this.hideMature = false});
 
   final RawgClient _client;
+
+  /// Global mature-content switch from settings; folded into every catalogue
+  /// query so shelves, search, browse and "similar games" all honour it.
+  final bool hideMature;
 
   static const Duration _ttlCatalogue = Duration(days: 3);
   static const Duration _ttlDetail = Duration(hours: 24);
@@ -39,21 +43,25 @@ class RawgRepository {
     GameQuery query, {
     bool forceRefresh = false,
   }) async {
+    final effective =
+        hideMature && !query.hideMature
+            ? query.copyWith(hideMature: true)
+            : query;
     final json = await _get(
       'games',
-      query: query.toQueryMap(),
+      query: effective.toQueryMap(),
       ttl: _ttlList,
       forceRefresh: forceRefresh,
     );
     final page = RawgPage<GameSummary>.from(
       json,
       GameSummary.from,
-      page: query.page,
-      pageSize: query.pageSize,
+      page: effective.page,
+      pageSize: effective.pageSize,
     );
-    if (!query.hasLocalRefinement) return page;
+    if (!effective.hasLocalRefinement) return page;
     return page.map(
-      page.results.where(query.matchesLocal).toList(growable: false),
+      page.results.where(effective.matchesLocal).toList(growable: false),
     );
   }
 
