@@ -18,7 +18,6 @@ class LocalStore {
   static const _kLocale = 'settings.locale';
   static const _kLowData = 'settings.lowData';
   static const _kHighRes = 'settings.highResImages';
-  static const _kAdsEnabled = 'settings.adsEnabled';
   static const _kRemindWishlist = 'settings.remindWishlist';
   static const _kHideMature = 'settings.hideMature';
   static const _kFavourites = 'library.favourites';
@@ -53,9 +52,6 @@ class LocalStore {
 
   bool get highResImages => _prefs.getBool(_kHighRes) ?? false;
   Future<void> setHighResImages(bool value) => _prefs.setBool(_kHighRes, value);
-
-  bool get adsEnabled => _prefs.getBool(_kAdsEnabled) ?? true;
-  Future<void> setAdsEnabled(bool value) => _prefs.setBool(_kAdsEnabled, value);
 
   bool get remindWishlist => _prefs.getBool(_kRemindWishlist) ?? false;
   Future<void> setRemindWishlist(bool value) =>

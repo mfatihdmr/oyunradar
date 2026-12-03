@@ -130,7 +130,7 @@ void main() {
     expect(c.read(libraryBadgeProvider), 1);
   });
 
-  test('settings mirror the store and drive the ads switch', () async {
+  test('settings mirror the store and ads stay visible on supported platforms', () async {
     final store = await openTestStore();
     final c = ProviderContainer(
       overrides: [localStoreProvider.overrideWithValue(store)],
@@ -138,10 +138,7 @@ void main() {
     addTearDown(c.dispose);
 
     expect(c.read(settingsControllerProvider).adsVisible, isTrue);
-
-    await c.read(settingsControllerProvider.notifier).setAdsEnabled(false);
-    expect(c.read(adsVisibleProvider), isFalse);
-    expect(store.adsEnabled, isFalse);
+    expect(c.read(adsVisibleProvider), isTrue);
   });
 
   test('the mature-content switch persists and defaults on', () async {

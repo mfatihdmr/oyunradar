@@ -64,7 +64,6 @@ class AppConfig {
   static const int pageSize = 20;
   static const int maxPages = 50;
 
-  static const bool adsEnabledByDefault = true;
   static bool get adsSupported => !kIsWeb;
 
   /// AdMob ids. Real ids must be supplied via --dart-define for release builds,

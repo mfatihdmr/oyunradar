@@ -143,12 +143,6 @@ class SettingsScreen extends ConsumerWidget {
               icon: Icons.ads_click_outlined,
               color: Palette.gold,
               children: [
-                SwitchListTile(
-                  title: Text(l10n.settingsAds),
-                  subtitle: Text(l10n.settingsAdsPolicy),
-                  value: settings.adsEnabled,
-                  onChanged: controller.setAdsEnabled,
-                ),
                 ListTile(
                   leading: const Icon(Icons.info_outline),
                   title: Text(l10n.settingsAdsPolicy),

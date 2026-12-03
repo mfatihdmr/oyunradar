@@ -9,7 +9,6 @@ void main() {
       expect(store.themeMode, 'system');
       expect(store.localeCode, isNull);
       expect(store.lowDataMode, isFalse);
-      expect(store.adsEnabled, isTrue, reason: 'ads fund the app by default');
       expect(store.hideMature, isTrue, reason: 'mature content is hidden by default');
     });
 

@@ -54,7 +54,6 @@ class AppSettings {
     this.locale,
     this.lowData = false,
     this.highResImages = false,
-    this.adsEnabled = AppConfig.adsEnabledByDefault,
     this.remindWishlist = false,
     this.hideMature = true,
   });
@@ -63,13 +62,12 @@ class AppSettings {
   final Locale? locale;
   final bool lowData;
   final bool highResImages;
-  final bool adsEnabled;
   final bool remindWishlist;
 
   /// Catalogue-wide ESRB Mature/Adults-Only filter.
   final bool hideMature;
 
-  bool get adsVisible => AppConfig.adsSupported && adsEnabled;
+  bool get adsVisible => AppConfig.adsSupported;
 
   /// Grid art is 200 px, cards 640 px; "high" only matters on tablets.
   int get imageWidth => lowData ? 200 : (highResImages ? 1280 : 640);
@@ -80,7 +78,6 @@ class AppSettings {
     bool clearLocale = false,
     bool? lowData,
     bool? highResImages,
-    bool? adsEnabled,
     bool? remindWishlist,
     bool? hideMature,
   }) => AppSettings(
@@ -88,7 +85,6 @@ class AppSettings {
     locale: clearLocale ? null : (locale ?? this.locale),
     lowData: lowData ?? this.lowData,
     highResImages: highResImages ?? this.highResImages,
-    adsEnabled: adsEnabled ?? this.adsEnabled,
     remindWishlist: remindWishlist ?? this.remindWishlist,
     hideMature: hideMature ?? this.hideMature,
   );
@@ -105,7 +101,6 @@ class SettingsController extends Notifier<AppSettings> {
       locale: store.localeCode == null ? null : Locale(store.localeCode!),
       lowData: store.lowDataMode,
       highResImages: store.highResImages,
-      adsEnabled: store.adsEnabled,
       remindWishlist: store.remindWishlist,
       hideMature: store.hideMature,
     );
@@ -139,11 +134,6 @@ class SettingsController extends Notifier<AppSettings> {
   Future<void> setHighResImages(bool value) async {
     state = state.copyWith(highResImages: value);
     await _store.setHighResImages(value);
-  }
-
-  Future<void> setAdsEnabled(bool value) async {
-    state = state.copyWith(adsEnabled: value);
-    await _store.setAdsEnabled(value);
   }
 
   Future<void> setRemindWishlist(bool value) async {
