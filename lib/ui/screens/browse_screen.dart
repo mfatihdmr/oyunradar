@@ -40,6 +40,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
     _TabSpec(Icons.storefront_outlined),
     _TabSpec(Icons.engineering_outlined),
     _TabSpec(Icons.campaign_outlined),
+    _TabSpec(Icons.mic_external_on_outlined),
   ];
 
   @override
@@ -59,6 +60,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
       l10n.sectionStores,
       l10n.sectionDevelopers,
       l10n.sectionPublishers,
+      l10n.browseCreatorsTitle,
     ];
 
     return Scaffold(
@@ -232,6 +234,10 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen>
                   _PeopleList(
                     kind: PersonKind.publisher,
                     title: l10n.sectionPublishers,
+                  ),
+                  _PeopleList(
+                    kind: PersonKind.creator,
+                    title: l10n.browseCreatorsTitle,
                   ),
                 ],
               ),
@@ -570,10 +576,11 @@ class _PeopleListState extends ConsumerState<_PeopleList> {
       children: [
         ScreenHeader(
           title: widget.title,
-          subtitle:
-              widget.kind == PersonKind.developer
-                  ? l10n.searchDevelopers
-                  : l10n.sectionPublishers,
+          subtitle: switch (widget.kind) {
+            PersonKind.developer => l10n.searchDevelopers,
+            PersonKind.publisher => l10n.sectionPublishers,
+            PersonKind.creator => l10n.browseCreatorsTitle,
+          },
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
         ),
         Padding(
@@ -594,10 +601,11 @@ class _PeopleListState extends ConsumerState<_PeopleList> {
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
-                hintText:
-                    widget.kind == PersonKind.developer
-                        ? l10n.searchDevelopers
-                        : l10n.sectionPublishers,
+                hintText: switch (widget.kind) {
+                  PersonKind.developer => l10n.searchDevelopers,
+                  PersonKind.publisher => l10n.sectionPublishers,
+                  PersonKind.creator => l10n.browseCreatorsTitle,
+                },
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon:
                     _term.isEmpty
@@ -664,10 +672,11 @@ class _PersonRow extends StatelessWidget {
     void onTap() {
       context.push(
         ListTarget(
-          kind:
-              kind == PersonKind.developer
-                  ? EntityKind.developer
-                  : EntityKind.publisher,
+          kind: switch (kind) {
+            PersonKind.developer => EntityKind.developer,
+            PersonKind.publisher => EntityKind.publisher,
+            PersonKind.creator => EntityKind.creator,
+          },
           id: entity.id,
           name: entity.name,
         ).location,
@@ -682,10 +691,11 @@ class _PersonRow extends StatelessWidget {
           RemoteAvatar(
             url: entity.imageBackground,
             size: 44,
-            fallbackIcon:
-                kind == PersonKind.developer
-                    ? Icons.code_rounded
-                    : Icons.campaign_rounded,
+            fallbackIcon: switch (kind) {
+              PersonKind.developer => Icons.code_rounded,
+              PersonKind.publisher => Icons.campaign_rounded,
+              PersonKind.creator => Icons.mic_external_on_outlined,
+            },
           ),
           const SizedBox(width: 12),
           Expanded(

@@ -13,6 +13,7 @@ enum EntityKind {
   store,
   developer,
   publisher,
+  creator,
   search,
 }
 
@@ -78,6 +79,12 @@ class ListTarget {
         ),
       EntityKind.publisher => GameQuery(
           publishers: [if (id != null) id!],
+          ordering: GameOrdering.rating,
+          pageSize: size,
+        ),
+      // Voice actors, composers and other credited people.
+      EntityKind.creator => GameQuery(
+          creators: [if (id != null) id!],
           ordering: GameOrdering.rating,
           pageSize: size,
         ),

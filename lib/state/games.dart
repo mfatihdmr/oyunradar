@@ -338,7 +338,7 @@ final featuredPlatformIdsProvider = Provider<List<int>>(
   (ref) => RawgPlatformIds.featured,
 );
 
-enum PersonKind { developer, publisher }
+enum PersonKind { developer, publisher, creator }
 
 /// Page 1 of `/developers` is already ordered by game count upstream, which is
 /// the "featured" list the browse tab shows; a term switches it to search.
@@ -353,6 +353,10 @@ final peoplePageProvider = FutureProvider.autoDispose.family<
       search: key.search.isEmpty ? null : key.search,
     ),
     PersonKind.publisher => repo.publishers(
+      page: key.page,
+      search: key.search.isEmpty ? null : key.search,
+    ),
+    PersonKind.creator => repo.creators(
       page: key.page,
       search: key.search.isEmpty ? null : key.search,
     ),
@@ -385,6 +389,7 @@ class SearchController extends Notifier<GameQuery> {
     List<int> stores = const [],
     List<int> developers = const [],
     List<int> publishers = const [],
+    List<int> creators = const [],
     GameOrdering? ordering,
     double? minRating,
     int? minVotes,
@@ -403,6 +408,7 @@ class SearchController extends Notifier<GameQuery> {
       stores: stores,
       developers: developers,
       publishers: publishers,
+      creators: creators,
       pageSize: state.pageSize,
       minRating: minRating,
       minVotes: minVotes,

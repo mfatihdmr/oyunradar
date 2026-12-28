@@ -177,6 +177,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionRelated => 'Related games';
 
   @override
+  String get sectionGameSeries => 'Game series';
+
+  @override
+  String get sectionRedditPosts => 'Reddit posts';
+
+  @override
   String get seeAll => 'See all';
 
   @override
@@ -382,6 +388,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailPublishers => 'Publisher';
+
+  @override
+  String get detailParentGame => 'Base game';
+
+  @override
+  String get detailDevTeam => 'Development team';
 
   @override
   String get detailRating => 'Rating';
@@ -615,6 +627,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get filterPublishers => 'Publishers';
 
   @override
+  String get filterCreators => 'Creators & cast';
+
+  @override
   String get filterEsrb => 'Age ratings';
 
   @override
@@ -709,6 +724,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browsePeopleTitle => 'Developers & publishers';
+
+  @override
+  String get browseCreatorsTitle => 'Creators & cast';
 
   @override
   String get browseFeatured => 'Featured';

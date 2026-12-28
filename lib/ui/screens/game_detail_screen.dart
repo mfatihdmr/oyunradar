@@ -367,6 +367,20 @@ class _DetailBody extends ConsumerWidget {
               child: _MiniShelf(games: detail.additions),
             ),
           ),
+        if (detail.redditPosts.isNotEmpty)
+          SliverToBoxAdapter(
+            child: _Section(
+              title: l10n.sectionRedditPosts,
+              child: _RedditList(posts: detail.redditPosts),
+            ),
+          ),
+        if (detail.gameSeries.isNotEmpty)
+          SliverToBoxAdapter(
+            child: _Section(
+              title: l10n.sectionGameSeries,
+              child: _MiniShelf(games: detail.gameSeries),
+            ),
+          ),
         if (similar.isLoading ||
             similar.hasError ||
             (similar.valueOrNull?.isNotEmpty ?? false))
@@ -1083,6 +1097,51 @@ class _Facts extends ConsumerWidget {
             kind: EntityKind.publisher,
           ),
         ),
+      if (detail.parentGames.isNotEmpty)
+        _FactRow(
+          label: l10n.detailParentGame,
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final parent in detail.parentGames)
+                ActionChip(
+                  label: Text(parent.name),
+                  onPressed:
+                      () =>
+                          context.push('/game/${parent.idOrSlug}'),
+                ),
+            ],
+          ),
+        ),
+      if (detail.developmentTeam.isNotEmpty)
+        _FactRow(
+          label: l10n.detailDevTeam,
+          child: Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final member in detail.developmentTeam)
+                ActionChip(
+                  label: Text(
+                    member.positions.isEmpty
+                        ? member.name
+                        : '${member.name} · ${member.positions.take(2).join(', ')}',
+                  ),
+                  onPressed:
+                      member.id == 0
+                          ? null
+                          : () => context.push(
+                            ListTarget(
+                              kind: EntityKind.creator,
+                              id: member.id,
+                              name: member.name,
+                            ).location,
+                          ),
+                ),
+            ],
+          ),
+        ),
       if (detail.alternativeNames.isNotEmpty)
         _FactRow(
           label: l10n.detailOriginalNames,
@@ -1567,6 +1626,60 @@ class _StoreList extends StatelessWidget {
                     color: context.colors.onSurfaceVariant,
                   ),
                 ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RedditList extends StatelessWidget {
+  const _RedditList({required this.posts});
+
+  final List<RedditPost> posts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: AppSurface(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Column(
+          children: [
+            for (final post in posts.take(6))
+              ListTile(
+                contentPadding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 4,
+                ),
+                leading: const AppIconBadge(
+                  icon: Icons.forum_outlined,
+                  size: 36,
+                  solid: true,
+                ),
+                title: Text(
+                  post.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.texts.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                subtitle: Text(
+                  [
+                    if (post.username != null) post.username!,
+                    if (post.created != null)
+                      Fmt.relative(post.created, context.localeTag),
+                  ].join(' • '),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+                onTap:
+                    post.url == null
+                        ? null
+                        : () => _launchExternal(context, post.url!),
               ),
           ],
         ),

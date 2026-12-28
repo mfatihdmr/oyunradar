@@ -10,13 +10,14 @@ import 'models/references.dart';
 ///
 /// Endpoint reality check (verified with the key, not the docs): the game
 /// sub-resources that exist are screenshots, movies, reviews, achievements,
-/// collections and additions. `/lists/*`, `/search/suggestions`, `/feed/*`,
+/// collections, additions, game-series, development-team, parent-games,
+/// stores and reddit. `/lists/*`, `/search/suggestions`, `/feed/*`,
 /// `/games/{id}/related|clips|uclips|tags|store-links|release-dates|
 /// alternative-releases|versions|esrb-ratings|ratings|combined_details` and
 /// every `{entity}/{id}/games` route return 404, so catalogue listings always
 /// go through `/games?<filters>` instead. Single entities do answer
 /// (`/platforms/{id}`, `/genres/{id}`, `/stores/{id}`, `/developers/{id}`,
-/// `/publishers/{id}`), and tags are looked up **by slug** — `/tags/493` is a
+/// `/publishers/{id}`, `/creators/{id}`), and tags are looked up **by slug** — `/tags/493` is a
 /// 404 while `/tags/singleplayer` answers. There is no system-requirements
 /// endpoint any more; the only requirements data is the free-text
 /// `platforms[].requirements` blob inside `/games/{id}`, which [SpecText]
@@ -123,6 +124,34 @@ class RawgRepository {
               fallback: const <GameSummary>[],
             )
             : const <GameSummary>[];
+    final seriesList =
+        detail.gameSeriesCount > 0
+            ? await _safe(
+              gameSeries(detail.idOrSlug),
+              fallback: const <GameSummary>[],
+            )
+            : const <GameSummary>[];
+    final parentList =
+        detail.parentsCount > 0
+            ? await _safe(
+              parentGames(detail.idOrSlug),
+              fallback: const <GameSummary>[],
+            )
+            : const <GameSummary>[];
+    final teamList =
+        detail.creatorsCount > 0
+            ? await _safe(
+              developmentTeam(detail.idOrSlug),
+              fallback: const <TeamMember>[],
+            )
+            : const <TeamMember>[];
+    final redditList =
+        detail.redditCount > 0
+            ? await _safe(
+              redditPosts(detail.idOrSlug),
+              fallback: const <RedditPost>[],
+            )
+            : const <RedditPost>[];
 
     return detail.copyWith(
       screenshots: shotList,
@@ -131,6 +160,10 @@ class RawgRepository {
       reviews: reviewPage.results,
       collections: collectionList,
       additions: additionList,
+      gameSeries: seriesList,
+      parentGames: parentList,
+      developmentTeam: teamList,
+      redditPosts: redditList,
     );
   }
 
@@ -184,6 +217,52 @@ class RawgRepository {
   Future<List<GameSummary>> additions(String idOrSlug) async {
     final json = await _get('games/$idOrSlug/additions', ttl: _ttlDetail);
     return GameSummary.list(json['results']);
+  }
+
+  /// Other titles in the same series/franchise (GTA V → GTA VI, …).
+  Future<List<GameSummary>> gameSeries(
+    String idOrSlug, {
+    int pageSize = 12,
+  }) async {
+    final json = await _get(
+      'games/$idOrSlug/game-series',
+      query: {'page_size': pageSize},
+      ttl: _ttlList,
+    );
+    return GameSummary.list(json['results']);
+  }
+
+  /// The base game for DLCs and alternate editions; empty for standalone titles.
+  Future<List<GameSummary>> parentGames(String idOrSlug) async {
+    final json = await _get('games/$idOrSlug/parent-games', ttl: _ttlList);
+    return GameSummary.list(json['results']);
+  }
+
+  /// Individually credited team members (writers, producers, …) with their
+  /// role names — richer than the studio-level `developers` list.
+  Future<List<TeamMember>> developmentTeam(
+    String idOrSlug, {
+    int pageSize = 40,
+  }) async {
+    final json = await _get(
+      'games/$idOrSlug/development-team',
+      query: {'page_size': pageSize},
+      ttl: _ttlDetail,
+    );
+    return TeamMember.list(json['results']);
+  }
+
+  /// Hot posts from the game's subreddit, newest first.
+  Future<List<RedditPost>> redditPosts(
+    String idOrSlug, {
+    int pageSize = 10,
+  }) async {
+    final json = await _get(
+      'games/$idOrSlug/reddit',
+      query: {'page_size': pageSize},
+      ttl: _ttlList,
+    );
+    return RedditPost.list(json['results']);
   }
 
   /// "Similar games". `/games/{id}/related` is gone upstream, so this uses the
@@ -325,6 +404,11 @@ class RawgRepository {
 
   Future<RawgPage<NamedEntity>> publishers({int page = 1, String? search}) =>
       _people('publishers', page: page, search: search);
+
+  /// Voice actors, composers and other credited people — the `/creators`
+  /// catalogue upstream, paged and searchable like developers.
+  Future<RawgPage<NamedEntity>> creators({int page = 1, String? search}) =>
+      _people('creators', page: page, search: search);
 
   Future<RawgPage<NamedEntity>> _people(
     String entity, {

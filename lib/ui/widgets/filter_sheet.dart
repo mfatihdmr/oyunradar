@@ -9,9 +9,10 @@ import '../../state/games.dart';
 import 'app_ui.dart';
 import 'state_views.dart';
 
-/// Filter sheet. Everything the live API honours is sent upstream; rating,
-/// vote-count and year refinements are applied on device because RAWG silently
-/// ignores those parameters (verified against the API).
+/// Filter sheet. Everything the live API honours is sent upstream — including
+/// the release-year range via `dates`; rating, vote-count and upcoming
+/// refinements are applied on device because RAWG silently ignores those
+/// parameters (verified against the API).
 class FilterSheet extends ConsumerStatefulWidget {
   const FilterSheet({super.key, required this.initial, required this.onApply});
 
@@ -46,6 +47,7 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
   late final Set<int> _stores = {...widget.initial.stores};
   late final Set<int> _developers = {...widget.initial.developers};
   late final Set<int> _publishers = {...widget.initial.publishers};
+  late final Set<int> _creators = {...widget.initial.creators};
 
   late double _minRating = widget.initial.minRating ?? 0;
   late int _minVotes = widget.initial.minVotes ?? 0;
@@ -66,6 +68,7 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
         stores: _stores.toList(),
         developers: _developers.toList(),
         publishers: _publishers.toList(),
+        creators: _creators.toList(),
         pageSize: widget.initial.pageSize,
         minRating: _minRating > 0 ? _minRating : null,
         minVotes: _minVotes > 0 ? _minVotes : null,
@@ -87,6 +90,7 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
       _stores.clear();
       _developers.clear();
       _publishers.clear();
+      _creators.clear();
       _minRating = 0;
       _minVotes = 0;
       _yearFrom = FilterSheet.yearFloor;
@@ -105,6 +109,7 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
     if (_stores.isNotEmpty) count++;
     if (_developers.isNotEmpty) count++;
     if (_publishers.isNotEmpty) count++;
+    if (_creators.isNotEmpty) count++;
     if (_minRating > 0) count++;
     if (_minVotes > 0) count++;
     if (_yearFrom > FilterSheet.yearFloor || _yearTo < FilterSheet.yearCeil) {
@@ -236,6 +241,22 @@ class _FilterSheetState extends ConsumerState<FilterSheet> {
                       idOf: (item) => item.id,
                       labelOf: (item) => item.name,
                       onToggle: (id) => _toggle(_publishers, id),
+                    ),
+                    _GroupTitle(l10n.filterCreators),
+                    _AsyncChips<NamedEntity, int>(
+                      source: ref
+                          .watch(
+                            peoplePageProvider((
+                              kind: PersonKind.creator,
+                              page: 1,
+                              search: '',
+                            )),
+                          )
+                          .whenData((page) => page.results),
+                      selected: _creators,
+                      idOf: (item) => item.id,
+                      labelOf: (item) => item.name,
+                      onToggle: (id) => _toggle(_creators, id),
                     ),
                     _GroupTitle(l10n.filterRatingRange),
                     Slider(

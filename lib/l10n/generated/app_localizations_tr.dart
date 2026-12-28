@@ -177,6 +177,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sectionRelated => 'İlgili oyunlar';
 
   @override
+  String get sectionGameSeries => 'Oyun serisi';
+
+  @override
+  String get sectionRedditPosts => 'Reddit gönderileri';
+
+  @override
   String get seeAll => 'Tümünü gör';
 
   @override
@@ -383,6 +389,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get detailPublishers => 'Yayıncı';
+
+  @override
+  String get detailParentGame => 'Ana oyun';
+
+  @override
+  String get detailDevTeam => 'Geliştirme ekibi';
 
   @override
   String get detailRating => 'Puan';
@@ -615,6 +627,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get filterPublishers => 'Yayıncılar';
 
   @override
+  String get filterCreators => 'Seslendirenler & ekip';
+
+  @override
   String get filterEsrb => 'Yaş sınırları';
 
   @override
@@ -709,6 +724,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get browsePeopleTitle => 'Geliştiriciler & yayıncılar';
+
+  @override
+  String get browseCreatorsTitle => 'Seslendirenler & ekip';
 
   @override
   String get browseFeatured => 'Öne çıkan';

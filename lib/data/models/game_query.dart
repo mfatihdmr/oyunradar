@@ -31,11 +31,12 @@ enum GameOrdering {
 ///
 /// IMPORTANT (verified against the live API, not the docs): only these params
 /// actually affect the response — `search`, `platforms`, `stores`, `genres`,
-/// `tags`, `developers`, `publishers`, `parent_platforms`, `ordering`, `page`,
-/// `page_size`. `ratings`, `ratings_count`, `released`, `tba`, `esrb_ratings`,
-/// `added`, `non-eu`, `search_terms` and `matches` are accepted but **ignored**.
-/// So rating / vote / release-year / upcoming filters below are applied on the
-/// client after each page is fetched.
+/// `tags`, `developers`, `publishers`, `parent_platforms`, `creators`,
+/// `dates`, `ordering`, `page`, `page_size`. `ratings`, `ratings_count`,
+/// `released`, `tba`, `esrb_ratings`, `added`, `non-eu`, `search_terms` and
+/// `matches` are accepted but **ignored**. Rating / vote / upcoming filters
+/// below are applied on the client after each page is fetched; release-year
+/// filters go through `dates` server-side so pagination stays correct.
 class GameQuery {
   const GameQuery({
     this.search,
@@ -47,6 +48,7 @@ class GameQuery {
     this.tags = const [],
     this.developers = const [],
     this.publishers = const [],
+    this.creators = const [],
     this.page = 1,
     this.pageSize = 20,
     this.minRating,
@@ -66,14 +68,17 @@ class GameQuery {
   final List<String> tags;
   final List<int> developers;
   final List<int> publishers;
+  final List<int> creators;
   final int page;
   final int pageSize;
+
+  // server-side via `dates`, still re-checked locally for safety
+  final int? yearFrom;
+  final int? yearTo;
 
   // client-side refinements
   final double? minRating;
   final int? minVotes;
-  final int? yearFrom;
-  final int? yearTo;
   final bool upcomingOnly;
   final bool hideMature;
 
@@ -89,6 +94,10 @@ class GameQuery {
         if (tags.isNotEmpty) 'tags': tags.join(','),
         if (developers.isNotEmpty) 'developers': developers.join(','),
         if (publishers.isNotEmpty) 'publishers': publishers.join(','),
+        if (creators.isNotEmpty) 'creators': creators.join(','),
+        if (yearFrom != null || yearTo != null)
+          'dates':
+              '${yearFrom ?? 1970}-01-01,${yearTo ?? 2100}-12-31',
         'page': page,
         // RAWG clamps to 40; asking for more just wastes a call.
         'page_size': pageSize > 40 ? 40 : pageSize,
@@ -106,6 +115,7 @@ class GameQuery {
     List<String>? tags,
     List<int>? developers,
     List<int>? publishers,
+    List<int>? creators,
     int? page,
     int? pageSize,
     double? minRating,
@@ -129,6 +139,7 @@ class GameQuery {
         tags: tags ?? this.tags,
         developers: developers ?? this.developers,
         publishers: publishers ?? this.publishers,
+        creators: creators ?? this.creators,
         page: page ?? this.page,
         pageSize: pageSize ?? this.pageSize,
         minRating: clearRating ? null : (minRating ?? this.minRating),
@@ -149,6 +160,7 @@ class GameQuery {
     if (tags.isNotEmpty) count++;
     if (developers.isNotEmpty) count++;
     if (publishers.isNotEmpty) count++;
+    if (creators.isNotEmpty) count++;
     if (minRating != null) count++;
     if (minVotes != null) count++;
     if (yearFrom != null || yearTo != null) count++;

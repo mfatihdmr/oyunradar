@@ -281,6 +281,10 @@ class GameDetail {
     this.achievements = const [],
     this.collections = const [],
     this.additions = const [],
+    this.gameSeries = const [],
+    this.parentGames = const [],
+    this.developmentTeam = const [],
+    this.redditPosts = const [],
   });
 
   factory GameDetail.from(JsonMap json) {
@@ -359,6 +363,10 @@ class GameDetail {
   final List<Achievement> achievements;
   final List<GameCollection> collections;
   final List<GameSummary> additions;
+  final List<GameSummary> gameSeries;
+  final List<GameSummary> parentGames;
+  final List<TeamMember> developmentTeam;
+  final List<RedditPost> redditPosts;
 
   String get idOrSlug => summary.idOrSlug;
 
@@ -398,6 +406,10 @@ class GameDetail {
     List<Achievement>? achievements,
     List<GameCollection>? collections,
     List<GameSummary>? additions,
+    List<GameSummary>? gameSeries,
+    List<GameSummary>? parentGames,
+    List<TeamMember>? developmentTeam,
+    List<RedditPost>? redditPosts,
   }) => GameDetail(
     summary: summary,
     nameOriginal: nameOriginal,
@@ -434,6 +446,10 @@ class GameDetail {
     achievements: achievements ?? this.achievements,
     collections: collections ?? this.collections,
     additions: additions ?? this.additions,
+    gameSeries: gameSeries ?? this.gameSeries,
+    parentGames: parentGames ?? this.parentGames,
+    developmentTeam: developmentTeam ?? this.developmentTeam,
+    redditPosts: redditPosts ?? this.redditPosts,
   );
 
   static Map<String, int> _reactions(Object? value) {
@@ -502,6 +518,81 @@ class GameClip {
   final String preview;
   final String? videoId;
   final String? username;
+}
+
+/// `/games/{id}/development-team` entry: a credited person plus the role
+/// names they held on this game (`writer`, `producer`, …).
+class TeamMember {
+  const TeamMember({
+    required this.id,
+    required this.name,
+    required this.slug,
+    this.image,
+    this.positions = const [],
+  });
+
+  factory TeamMember.from(JsonMap json) => TeamMember(
+    id: Json.intValue(json['id']),
+    name: Json.strOrEmpty(json['name']),
+    slug: Json.strOrEmpty(json['slug']),
+    image: Json.str(json['image']),
+    positions:
+        Json.list(
+          json['positions'],
+        ).map((p) => Json.strOrEmpty(Json.mapOrEmpty(p)['name'])).where(
+          (n) => n.isNotEmpty,
+        ).toList(growable: false),
+  );
+
+  static List<TeamMember> list(Object? value) =>
+      Json.listOf(value, TeamMember.from);
+
+  final int id;
+  final String name;
+  final String slug;
+  final String? image;
+  final List<String> positions;
+}
+
+/// `/games/{id}/reddit` post. `text` arrives as HTML; [excerpt] is plain.
+class RedditPost {
+  const RedditPost({
+    required this.id,
+    required this.title,
+    this.excerpt,
+    this.url,
+    this.image,
+    this.username,
+    this.usernameUrl,
+    this.created,
+  });
+
+  factory RedditPost.from(JsonMap json) {
+    final text = Json.strOrEmpty(json['text']);
+    final image = Json.str(json['image']);
+    return RedditPost(
+      id: Json.str(json['id']) ?? '',
+      title: Json.strOrEmpty(json['name']),
+      excerpt: text.isEmpty ? null : HtmlText.plain(text),
+      url: Json.str(json['url']),
+      image: image == 'None' ? null : image,
+      username: Json.str(json['username']),
+      usernameUrl: Json.str(json['username_url']),
+      created: Json.date(json['created']),
+    );
+  }
+
+  static List<RedditPost> list(Object? value) =>
+      Json.listOf(value, RedditPost.from);
+
+  final String id;
+  final String title;
+  final String? excerpt;
+  final String? url;
+  final String? image;
+  final String? username;
+  final String? usernameUrl;
+  final DateTime? created;
 }
 
 /// Embedded `short_screenshots[]` on list items.

@@ -410,6 +410,18 @@ abstract class AppLocalizations {
   /// **'Related games'**
   String get sectionRelated;
 
+  /// No description provided for @sectionGameSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'Game series'**
+  String get sectionGameSeries;
+
+  /// No description provided for @sectionRedditPosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Reddit posts'**
+  String get sectionRedditPosts;
+
   /// No description provided for @seeAll.
   ///
   /// In en, this message translates to:
@@ -769,6 +781,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Publisher'**
   String get detailPublishers;
+
+  /// No description provided for @detailParentGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Base game'**
+  String get detailParentGame;
+
+  /// No description provided for @detailDevTeam.
+  ///
+  /// In en, this message translates to:
+  /// **'Development team'**
+  String get detailDevTeam;
 
   /// No description provided for @detailRating.
   ///
@@ -1148,6 +1172,12 @@ abstract class AppLocalizations {
   /// **'Publishers'**
   String get filterPublishers;
 
+  /// No description provided for @filterCreators.
+  ///
+  /// In en, this message translates to:
+  /// **'Creators & cast'**
+  String get filterCreators;
+
   /// No description provided for @filterEsrb.
   ///
   /// In en, this message translates to:
@@ -1321,6 +1351,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Developers & publishers'**
   String get browsePeopleTitle;
+
+  /// No description provided for @browseCreatorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Creators & cast'**
+  String get browseCreatorsTitle;
 
   /// No description provided for @browseFeatured.
   ///
