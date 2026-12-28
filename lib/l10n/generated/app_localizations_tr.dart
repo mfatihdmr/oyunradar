@@ -96,7 +96,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get sectionFreeToPlay => 'Ücretsiz oyunlar';
 
   @override
-  String get sectionIndieGems => 'İnci gibi bağımsızlar';
+  String get sectionIndieGems => 'Bağımsız inciler';
 
   @override
   String get sectionMultiplayer => 'En iyi çok oyunculu';
