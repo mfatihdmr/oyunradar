@@ -1,11 +1,13 @@
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../core/config/app_config.dart';
 import '../core/network/rawg_client.dart';
 import '../core/storage/local_store.dart';
 import '../data/rawg_repository.dart';
+import '../review/review_prompt.dart';
 
 /// [localStoreProvider] and [rawgClientProvider] are overridden in `main()`
 /// after their async init, so every read below is synchronous.
@@ -152,6 +154,16 @@ final settingsControllerProvider =
 
 final adsVisibleProvider = Provider<bool>(
   (ref) => ref.watch(settingsControllerProvider.select((s) => s.adsVisible)),
+);
+
+/// Real versionName/versionCode from the platform; falls back to the
+/// compile-time constant when the plugin is unavailable (tests, web).
+final packageInfoProvider = FutureProvider<PackageInfo>(
+  (ref) => PackageInfo.fromPlatform(),
+);
+
+final reviewPromptProvider = Provider<ReviewPrompt>(
+  (ref) => ReviewPrompt(store: ref.watch(localStoreProvider)),
 );
 
 final supportedLocales = <Locale>[const Locale('tr'), const Locale('en')];

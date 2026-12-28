@@ -41,13 +41,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exploreCatalogSubtitle => 'Explore thousands of games, trailers and community reviews.';
+  String get exploreCatalogSubtitle =>
+      'Explore thousands of games, trailers and community reviews.';
 
   @override
   String get exploreLocalLibraryTitle => 'Your library is here';
 
   @override
-  String get exploreLocalLibraryBody => 'Favourites, wishlist and played games stay available without a connection.';
+  String get exploreLocalLibraryBody =>
+      'Favourites, wishlist and played games stay available without a connection.';
 
   @override
   String get exploreLocalGames => 'Your saved games';
@@ -56,13 +58,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exploreNoLocalGames => 'No saved games yet';
 
   @override
-  String get exploreNoLocalGamesHint => 'Games you save will appear here once the catalogue is connected.';
+  String get exploreNoLocalGamesHint =>
+      'Games you save will appear here once the catalogue is connected.';
 
   @override
   String get exploreFirstRunTitle => 'Catalogue connection pending';
 
   @override
-  String get exploreFirstRunBody => 'The game catalogue is not connected right now. Discovery will continue here once it is available; in the meantime, your library is ready to browse.';
+  String get exploreFirstRunBody =>
+      'The game catalogue is not connected right now. Discovery will continue here once it is available; in the meantime, your library is ready to browse.';
 
   @override
   String get exploreFirstRunAction => 'Open my library';
@@ -263,13 +267,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get emptyWishlist => 'Your wishlist is empty';
 
   @override
-  String get emptyWishlistHint => 'Bookmark games you like and find them here later.';
+  String get emptyWishlistHint =>
+      'Bookmark games you like and find them here later.';
 
   @override
   String get emptyPlayed => 'No played games yet';
 
   @override
-  String get emptyPlayedHint => 'Mark the games you finish to keep track of them.';
+  String get emptyPlayedHint =>
+      'Mark the games you finish to keep track of them.';
 
   @override
   String get emptyHistory => 'No history yet';
@@ -281,13 +287,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorTitle => 'Something went wrong';
 
   @override
-  String get errorNetwork => 'No internet connection. Check your connection and try again.';
+  String get errorNetwork =>
+      'No internet connection. Check your connection and try again.';
 
   @override
-  String get errorRateLimited => 'RAWG is limiting requests right now. Please wait a minute.';
+  String get errorRateLimited =>
+      'RAWG is limiting requests right now. Please wait a minute.';
 
   @override
-  String get errorQuota => 'Daily data limit reached. The catalogue refreshes soon — your saved games still work.';
+  String get errorQuota =>
+      'Daily data limit reached. The catalogue refreshes soon — your saved games still work.';
 
   @override
   String get errorTimeout => 'The request took too long.';
@@ -296,13 +305,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorNotFound => 'We could not find that.';
 
   @override
-  String get errorAuth => 'The service key was rejected. Please contact support.';
+  String get errorAuth =>
+      'The service key was rejected. Please contact support.';
 
   @override
-  String get errorBackendMissing => 'The app is not connected to a data server yet.';
+  String get errorBackendMissing =>
+      'The app is not connected to a data server yet.';
 
   @override
-  String get errorBackendMissingHint => 'The catalogue will reload once the connection is available. Your saved games will keep working.';
+  String get errorBackendMissingHint =>
+      'The catalogue will reload once the connection is available. Your saved games will keep working.';
 
   @override
   String get offlineMode => 'Offline';
@@ -396,13 +408,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get detailDescription => 'Description';
 
   @override
-  String get detailNoDescription => 'RAWG has no description for this game yet.';
+  String get detailNoDescription =>
+      'RAWG has no description for this game yet.';
 
   @override
   String get detailSavedCopyTitle => 'Saved game details';
 
   @override
-  String get detailSavedCopyBody => 'Live details could not be loaded right now. Showing the information saved on this device.';
+  String get detailSavedCopyBody =>
+      'Live details could not be loaded right now. Showing the information saved on this device.';
 
   @override
   String detailAddedBy(int count) {
@@ -762,7 +776,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchTypeToStart => 'Type at least two letters';
 
   @override
-  String get searchOfflineHint => 'Without a catalogue connection, search only covers saved games.';
+  String get searchOfflineHint =>
+      'Without a catalogue connection, search only covers saved games.';
 
   @override
   String get searchOfflineEmpty => 'No saved games match this search';
@@ -798,6 +813,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsCache => 'Cache storage';
 
   @override
+  String get settingsExportLibrary => 'Export library';
+
+  @override
+  String get settingsExportLibraryHint =>
+      'Save favourites, ratings, notes and history as a JSON backup.';
+
+  @override
+  String get settingsImportLibrary => 'Import library';
+
+  @override
+  String get settingsImportLibraryHint =>
+      'Merge a previously exported OyunRadar backup.';
+
+  @override
+  String get settingsImport => 'Import';
+
+  @override
+  String get settingsImportConfirmBody =>
+      'Games, ratings, notes and history from the file will be merged into your current library. Nothing is deleted.';
+
+  @override
+  String get settingsImportInvalid =>
+      'That file is not a valid OyunRadar backup.';
+
+  @override
+  String get settingsDataExported => 'Library exported';
+
+  @override
+  String get settingsDataImported => 'Library backup imported';
+
+  @override
   String get settingsClearCache => 'Clear cache';
 
   @override
@@ -819,7 +865,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsRestrictData => 'Low-data mode';
 
   @override
-  String get settingsRestrictDataHint => 'Smaller images and fewer background refreshes.';
+  String get settingsRestrictDataHint =>
+      'Smaller images and fewer background refreshes.';
 
   @override
   String get settingsAds => 'Ads';
@@ -828,7 +875,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAdsPolicy => 'How we show ads';
 
   @override
-  String get settingsAdsPolicyBody => 'OyunRadar is free because it shows non-intrusive ads: a small banner in lists and occasional full-screen ads when you leave a game page. Ads never block content and are chosen to be appropriate for all ages.';
+  String get settingsAdsPolicyBody =>
+      'OyunRadar is free because it shows non-intrusive ads: a small banner in lists and occasional full-screen ads when you leave a game page. Ads never block content and are chosen to be appropriate for all ages.';
 
   @override
   String get settingsAdPrivacyOptions => 'Ad privacy options';
@@ -840,16 +888,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsComingSoonAlerts => 'Notify about my wishlist releases';
 
   @override
-  String get settingsComingSoonAlertsHint => 'Turns on a local reminder when a wishlisted game gets close to release.';
+  String get settingsComingSoonAlertsHint =>
+      'Turns on a local reminder when a wishlisted game gets close to release.';
 
   @override
   String get settingsHideMature => 'Hide mature games';
 
   @override
-  String get settingsHideMatureHint => 'Hides games rated Mature or Adults Only from catalogue lists when the store provides a rating.';
+  String get settingsHideMatureHint =>
+      'Hides games rated Mature or Adults Only from catalogue lists when the store provides a rating.';
 
   @override
-  String get settingsNotificationsDenied => 'Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.';
+  String get settingsNotificationsDenied =>
+      'Notifications are off for OyunRadar. Enable them in Android settings to get release reminders.';
 
   @override
   String get reminderNotificationBody => 'A game on your wishlist is out now.';
@@ -879,7 +930,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsShareApp => 'Share the app';
 
   @override
-  String get settingsLegalNote => 'Game data, images and trailers are provided by RAWG.io. OyunRadar is an independent client and is not affiliated with any game publisher.';
+  String get settingsLegalNote =>
+      'Game data, images and trailers are provided by RAWG.io. OyunRadar is an independent client and is not affiliated with any game publisher.';
 
   @override
   String get adLabel => 'Advertisement';
@@ -902,7 +954,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get wrappedEmptyTitle => 'Nothing here yet';
 
   @override
-  String get wrappedEmptyHint => 'Games you save to your library this year will show up in your recap.';
+  String get wrappedEmptyHint =>
+      'Games you save to your library this year will show up in your recap.';
 
   @override
   String get wrappedStatAdded => 'Added';

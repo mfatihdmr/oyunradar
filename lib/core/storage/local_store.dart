@@ -31,6 +31,7 @@ class LocalStore {
   static const _kSearchHistory = 'search.history';
   static const _kFirstLaunch = 'meta.firstLaunch';
   static const _kScheduledReminders = 'notifications.scheduledReminders';
+  static const _kLastReviewPrompt = 'meta.lastReviewPromptAt';
 
   // ---- settings ----
 
@@ -70,6 +71,15 @@ class LocalStore {
     if (_prefs.containsKey(_kFirstLaunch)) return;
     await _prefs.setInt(_kFirstLaunch, DateTime.now().millisecondsSinceEpoch);
   }
+
+  /// Throttle for the Play in-app review prompt; `null` means never asked.
+  DateTime? get lastReviewPromptAt {
+    final raw = _prefs.getInt(_kLastReviewPrompt);
+    return raw == null ? null : DateTime.fromMillisecondsSinceEpoch(raw);
+  }
+
+  Future<void> setLastReviewPromptAt(DateTime value) =>
+      _prefs.setInt(_kLastReviewPrompt, value.millisecondsSinceEpoch);
 
   // ---- library sets ----
 
@@ -298,6 +308,124 @@ class LocalStore {
 
   Future<void> setScheduledReminders(Map<String, int> value) =>
       _prefs.setString(_kScheduledReminders, jsonEncode(value));
+
+
+  // ---- library export / import ----
+
+  /// Everything needed to rebuild the on-device library on another install.
+  /// Settings are intentionally excluded: they are device preferences, not
+  /// user data, and the file stays meaningful even if prefs change.
+  Map<String, dynamic> exportLibrary() => {
+    'app': 'oyunradar',
+    'format': 'library-export',
+    'version': 1,
+    'exportedAt': DateTime.now().toIso8601String(),
+    'favourites': favourites.toList(),
+    'wishlist': wishlist.toList(),
+    'played': played.toList(),
+    'history': history,
+    'ratings': myRatings,
+    'notes': myNotes,
+    'snapshots': snapshots,
+    'addedAts': addedAts,
+  };
+
+  /// Merges a payload produced by [exportLibrary] into the current library.
+  /// Sets are unioned; per-game values (ratings, notes, snapshots) from the
+  /// file win on conflict; add dates keep the earliest stamp. Returns false
+  /// when [data] is not a recognizable OyunRadar export.
+  Future<bool> importLibrary(Map<String, dynamic> data) async {
+    if (data['app'] != 'oyunradar' || data['format'] != 'library-export') {
+      return false;
+    }
+
+    Future<void> mergeSet(String key, Object? raw) async {
+      final incoming = _stringSet(raw);
+      if (incoming.isEmpty) return;
+      await _writeSet(key, {..._readSet(key), ...incoming});
+    }
+
+    await mergeSet(_kFavourites, data['favourites']);
+    await mergeSet(_kWishlist, data['wishlist']);
+    await mergeSet(_kPlayed, data['played']);
+
+    final historyIn = _stringList(data['history']);
+    if (historyIn.isNotEmpty) {
+      final merged = <String>{...historyIn, ...history}.toList();
+      await _prefs.setString(_kHistory, jsonEncode(merged.take(30).toList()));
+    }
+
+    final ratingsIn = _numMap(data['ratings']);
+    if (ratingsIn.isNotEmpty) {
+      await _prefs.setString(
+        _kRatings,
+        jsonEncode({...myRatings, ...ratingsIn}),
+      );
+    }
+
+    final notesIn = _stringMap(data['notes']);
+    if (notesIn.isNotEmpty) {
+      await _prefs.setString(
+        _kNotes,
+        jsonEncode({...myNotes, ...notesIn}),
+      );
+    }
+
+    final snapshotsIn = data['snapshots'];
+    if (snapshotsIn is Map) {
+      final merged = Map<String, dynamic>.from(snapshots);
+      snapshotsIn.forEach((key, value) {
+        if (key is String && value is Map) {
+          merged[key] = Map<String, dynamic>.from(value);
+        }
+      });
+      await _prefs.setString(_kSnapshots, jsonEncode(merged));
+    }
+
+    final addedIn = _numMap(data['addedAts']).map(
+      (key, value) => MapEntry(key, value.toInt()),
+    );
+    if (addedIn.isNotEmpty) {
+      final merged = Map<String, int>.from(addedAts);
+      addedIn.forEach((slug, millis) {
+        final existing = merged[slug];
+        if (existing == null || millis < existing) merged[slug] = millis;
+      });
+      await _prefs.setString(_kAddedAts, jsonEncode(merged));
+    }
+
+    return true;
+  }
+
+  static Set<String> _stringSet(Object? raw) {
+    if (raw is! List) return const {};
+    return raw.whereType<String>().where((s) => s.isNotEmpty).toSet();
+  }
+
+  static List<String> _stringList(Object? raw) {
+    if (raw is! List) return const [];
+    return raw.whereType<String>().where((s) => s.isNotEmpty).toList();
+  }
+
+  static Map<String, double> _numMap(Object? raw) {
+    if (raw is! Map) return const {};
+    final result = <String, double>{};
+    raw.forEach((key, value) {
+      if (key is String && value is num) result[key] = value.toDouble();
+    });
+    return result;
+  }
+
+  static Map<String, String> _stringMap(Object? raw) {
+    if (raw is! Map) return const {};
+    final result = <String, String>{};
+    raw.forEach((key, value) {
+      if (key is String && value is String && value.trim().isNotEmpty) {
+        result[key] = value;
+      }
+    });
+    return result;
+  }
 
 
   Future<void> resetLibrary() async {

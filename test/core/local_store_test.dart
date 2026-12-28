@@ -153,6 +153,80 @@ void main() {
     );
   });
 
+  group('library export/import', () {
+    test('export captures library data but not device settings', () async {
+      final store = await openTestStore();
+      await store.setFavourite('a', true);
+      await store.setWishlist('b', true);
+      await store.setPlayed('c', true);
+      await store.setMyRating('a', 4.5);
+      await store.setMyNote('a', 'great');
+      await store.pushHistory({'slug': 'a', 'name': 'A'});
+      await store.setThemeMode('dark');
+
+      final exported = store.exportLibrary();
+
+      expect(exported['app'], 'oyunradar');
+      expect(exported['format'], 'library-export');
+      expect(exported['favourites'], contains('a'));
+      expect(exported['wishlist'], contains('b'));
+      expect(exported['played'], contains('c'));
+      expect(exported['ratings'], {'a': 4.5});
+      expect(exported['notes'], {'a': 'great'});
+      expect(exported['history'], ['a']);
+      expect(exported.containsKey('themeMode'), isFalse);
+    });
+
+    test('import merges into an empty store', () async {
+      final source = await openTestStore();
+      await source.setFavourite('a', true);
+      await source.setMyRating('a', 5);
+      await source.pushHistory({'slug': 'a'});
+      final exported = Map<String, dynamic>.from(source.exportLibrary());
+
+      final target = await openTestStore();
+      expect(await target.importLibrary(exported), isTrue);
+
+      expect(target.favourites, {'a'});
+      expect(target.myRatings['a'], 5);
+      expect(target.history, ['a']);
+    });
+
+    test('import unions sets and keeps existing values on conflict', () async {
+      final source = await openTestStore();
+      await source.setFavourite('shared', true);
+      await source.setFavourite('imported-only', true);
+      await source.setMyRating('shared', 1);
+      await source.setMyNote('shared', 'from file');
+      final exported = Map<String, dynamic>.from(source.exportLibrary());
+
+      final target = await openTestStore();
+      await target.setFavourite('shared', true);
+      await target.setFavourite('existing-only', true);
+      await target.setMyRating('shared', 4);
+      await target.setMyNote('shared', 'kept');
+
+      expect(await target.importLibrary(exported), isTrue);
+
+      expect(target.favourites, {'shared', 'existing-only', 'imported-only'});
+      expect(
+        target.myRatings['shared'],
+        1,
+        reason: 'the file is an explicit restore, so its values win',
+      );
+      expect(target.myNotes['shared'], 'from file');
+    });
+
+    test('import rejects payloads that are not OyunRadar exports', () async {
+      final store = await openTestStore();
+      await store.setFavourite('a', true);
+
+      expect(await store.importLibrary({'hello': 'world'}), isFalse);
+      expect(await store.importLibrary({'app': 'other', 'format': 'x'}), isFalse);
+      expect(store.favourites, {'a'}, reason: 'nothing may change on failure');
+    });
+  });
+
   group('resetLibrary', () {
     test('wipes user data but keeps device settings', () async {
       final store = await openTestStore();

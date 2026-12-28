@@ -41,13 +41,15 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get exploreCatalogSubtitle => 'Binlerce oyun, fragman ve topluluk yorumu arasından keşfet.';
+  String get exploreCatalogSubtitle =>
+      'Binlerce oyun, fragman ve topluluk yorumu arasından keşfet.';
 
   @override
   String get exploreLocalLibraryTitle => 'Kütüphanen burada';
 
   @override
-  String get exploreLocalLibraryBody => 'Favorilerin, istek listen ve oynadığın oyunlar bağlantı olmadan da yanında.';
+  String get exploreLocalLibraryBody =>
+      'Favorilerin, istek listen ve oynadığın oyunlar bağlantı olmadan da yanında.';
 
   @override
   String get exploreLocalGames => 'Kayıtlı oyunların';
@@ -56,13 +58,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get exploreNoLocalGames => 'Henüz kayıtlı oyun yok';
 
   @override
-  String get exploreNoLocalGamesHint => 'Katalog bağlantısı kurulduğunda kaydettiğin oyunlar burada görünecek.';
+  String get exploreNoLocalGamesHint =>
+      'Katalog bağlantısı kurulduğunda kaydettiğin oyunlar burada görünecek.';
 
   @override
   String get exploreFirstRunTitle => 'Katalog bağlantısı bekleniyor';
 
   @override
-  String get exploreFirstRunBody => 'Oyun kataloğu şu anda bağlı değil. Bağlantı kurulduğunda keşfet burada devam edecek; bu sırada kütüphaneni inceleyebilirsin.';
+  String get exploreFirstRunBody =>
+      'Oyun kataloğu şu anda bağlı değil. Bağlantı kurulduğunda keşfet burada devam edecek; bu sırada kütüphaneni inceleyebilirsin.';
 
   @override
   String get exploreFirstRunAction => 'Kütüphanemi aç';
@@ -257,19 +261,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get emptyFavorites => 'Favorilerin henüz boş';
 
   @override
-  String get emptyFavoritesHint => 'Herhangi bir oyunda kalbe dokun, burada dursun.';
+  String get emptyFavoritesHint =>
+      'Herhangi bir oyunda kalbe dokun, burada dursun.';
 
   @override
   String get emptyWishlist => 'İstek listen henüz boş';
 
   @override
-  String get emptyWishlistHint => 'Beğendiğin oyunları yer imiyle ekle, daha sonra burada bul.';
+  String get emptyWishlistHint =>
+      'Beğendiğin oyunları yer imiyle ekle, daha sonra burada bul.';
 
   @override
   String get emptyPlayed => 'Henüz oynanan oyun yok';
 
   @override
-  String get emptyPlayedHint => 'Bitirdiğin oyunları işaretle, kütüphanende takip et.';
+  String get emptyPlayedHint =>
+      'Bitirdiğin oyunları işaretle, kütüphanende takip et.';
 
   @override
   String get emptyHistory => 'Henüz geçmiş yok';
@@ -281,13 +288,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get errorTitle => 'Bir şeyler ters gitti';
 
   @override
-  String get errorNetwork => 'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.';
+  String get errorNetwork =>
+      'İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.';
 
   @override
-  String get errorRateLimited => 'RAWG şu anda istekleri sınırlıyor. Bir dakika bekleyin.';
+  String get errorRateLimited =>
+      'RAWG şu anda istekleri sınırlıyor. Bir dakika bekleyin.';
 
   @override
-  String get errorQuota => 'Günlük veri limiti doldu. Katalog kısa süre içinde yenilenir — kayıtlı oyunların çalışmaya devam eder.';
+  String get errorQuota =>
+      'Günlük veri limiti doldu. Katalog kısa süre içinde yenilenir — kayıtlı oyunların çalışmaya devam eder.';
 
   @override
   String get errorTimeout => 'İstek çok uzun sürdü.';
@@ -296,13 +306,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get errorNotFound => 'Bunu bulamadık.';
 
   @override
-  String get errorAuth => 'Servis anahtarı reddedildi. Lütfen destekle iletişime geç.';
+  String get errorAuth =>
+      'Servis anahtarı reddedildi. Lütfen destekle iletişime geç.';
 
   @override
-  String get errorBackendMissing => 'Uygulama henüz veri sunucusuna bağlı değil.';
+  String get errorBackendMissing =>
+      'Uygulama henüz veri sunucusuna bağlı değil.';
 
   @override
-  String get errorBackendMissingHint => 'Bağlantı sağlandığında katalog yeniden yüklenecek. Kayıtlı oyunların kullanmaya devam edebilirsin.';
+  String get errorBackendMissingHint =>
+      'Bağlantı sağlandığında katalog yeniden yüklenecek. Kayıtlı oyunların kullanmaya devam edebilirsin.';
 
   @override
   String get offlineMode => 'Çevrimdışı';
@@ -402,7 +415,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get detailSavedCopyTitle => 'Kayıtlı oyun bilgileri';
 
   @override
-  String get detailSavedCopyBody => 'Canlı detay şu anda yüklenemedi. Cihazında kayıtlı bilgiler gösteriliyor.';
+  String get detailSavedCopyBody =>
+      'Canlı detay şu anda yüklenemedi. Cihazında kayıtlı bilgiler gösteriliyor.';
 
   @override
   String detailAddedBy(int count) {
@@ -762,7 +776,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get searchTypeToStart => 'En az iki harf yaz';
 
   @override
-  String get searchOfflineHint => 'Katalog bağlantısı olmadan yalnızca kayıtlı oyunlarda arama yapılır.';
+  String get searchOfflineHint =>
+      'Katalog bağlantısı olmadan yalnızca kayıtlı oyunlarda arama yapılır.';
 
   @override
   String get searchOfflineEmpty => 'Kayıtlı oyunlar bu aramayla eşleşmiyor';
@@ -798,6 +813,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsCache => 'Önbellek boyutu';
 
   @override
+  String get settingsExportLibrary => 'Kütüphaneyi dışa aktar';
+
+  @override
+  String get settingsExportLibraryHint =>
+      'Favorileri, puanları, notları ve geçmişi JSON yedeği olarak kaydet.';
+
+  @override
+  String get settingsImportLibrary => 'Kütüphaneyi içe aktar';
+
+  @override
+  String get settingsImportLibraryHint =>
+      'Daha önce dışa aktarılmış bir OyunRadar yedeğini birleştir.';
+
+  @override
+  String get settingsImport => 'İçe aktar';
+
+  @override
+  String get settingsImportConfirmBody =>
+      'Dosyadaki oyunlar, puanlar, notlar ve geçmiş mevcut kütüphanenle birleştirilecek. Hiçbir veri silinmez.';
+
+  @override
+  String get settingsImportInvalid =>
+      'Bu dosya geçerli bir OyunRadar yedeği değil.';
+
+  @override
+  String get settingsDataExported => 'Kütüphane dışa aktarıldı';
+
+  @override
+  String get settingsDataImported => 'Kütüphane yedeği içe aktarıldı';
+
+  @override
   String get settingsClearCache => 'Önbelleği temizle';
 
   @override
@@ -819,7 +865,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsRestrictData => 'Az veri modu';
 
   @override
-  String get settingsRestrictDataHint => 'Daha küçük görseller, daha az arka plan yenileme.';
+  String get settingsRestrictDataHint =>
+      'Daha küçük görseller, daha az arka plan yenileme.';
 
   @override
   String get settingsAds => 'Reklamlar';
@@ -828,7 +875,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsAdsPolicy => 'Reklamları nasıl gösteriyoruz';
 
   @override
-  String get settingsAdsPolicyBody => 'OyunRadar ücretsizdir çünkü rahatsız etmeyen reklamlar gösterir: listelerde küçük bir banner, oyun sayfasından ayrılırken zaman zaman tam ekran reklam. Reklamlar içeriği hiç kapatmaz ve her yaşa uygun olacak şekilde seçilir.';
+  String get settingsAdsPolicyBody =>
+      'OyunRadar ücretsizdir çünkü rahatsız etmeyen reklamlar gösterir: listelerde küçük bir banner, oyun sayfasından ayrılırken zaman zaman tam ekran reklam. Reklamlar içeriği hiç kapatmaz ve her yaşa uygun olacak şekilde seçilir.';
 
   @override
   String get settingsAdPrivacyOptions => 'Reklam gizlilik seçenekleri';
@@ -837,19 +885,23 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsNotifications => 'Hatırlatmalar';
 
   @override
-  String get settingsComingSoonAlerts => 'İstek listemdeki oyunlar çıkınca hatırlat';
+  String get settingsComingSoonAlerts =>
+      'İstek listemdeki oyunlar çıkınca hatırlat';
 
   @override
-  String get settingsComingSoonAlertsHint => 'İstek listendeki bir oyunun çıkış tarihi yaklaşınca yerel hatırlatma kurar.';
+  String get settingsComingSoonAlertsHint =>
+      'İstek listendeki bir oyunun çıkış tarihi yaklaşınca yerel hatırlatma kurar.';
 
   @override
   String get settingsHideMature => 'Yetişkin oyunları gizle';
 
   @override
-  String get settingsHideMatureHint => 'Mağazanın derecelendirme sağladığı Mature veya +18 oyunları katalog listelerinde gizler.';
+  String get settingsHideMatureHint =>
+      'Mağazanın derecelendirme sağladığı Mature veya +18 oyunları katalog listelerinde gizler.';
 
   @override
-  String get settingsNotificationsDenied => 'OyunRadar için bildirimler kapalı. Çıkış hatırlatmaları için Android ayarlarından bildirimleri açın.';
+  String get settingsNotificationsDenied =>
+      'OyunRadar için bildirimler kapalı. Çıkış hatırlatmaları için Android ayarlarından bildirimleri açın.';
 
   @override
   String get reminderNotificationBody => 'İstek listendeki bir oyun yayında.';
@@ -879,7 +931,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsShareApp => 'Uygulamayı paylaş';
 
   @override
-  String get settingsLegalNote => 'Oyun verileri, görseller ve fragmanlar RAWG.io tarafından sağlanır. OyunRadar bağımsız bir istemcidir ve hiçbir oyun yayıncısıyla ilişkili değildir.';
+  String get settingsLegalNote =>
+      'Oyun verileri, görseller ve fragmanlar RAWG.io tarafından sağlanır. OyunRadar bağımsız bir istemcidir ve hiçbir oyun yayıncısıyla ilişkili değildir.';
 
   @override
   String get adLabel => 'Reklam';
@@ -902,7 +955,8 @@ class AppLocalizationsTr extends AppLocalizations {
   String get wrappedEmptyTitle => 'Burada henüz bir şey yok';
 
   @override
-  String get wrappedEmptyHint => 'Bu yıl kütüphanene eklediğin oyunlar özetinde görünür.';
+  String get wrappedEmptyHint =>
+      'Bu yıl kütüphanene eklediğin oyunlar özetinde görünür.';
 
   @override
   String get wrappedStatAdded => 'Eklenen';

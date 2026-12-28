@@ -18,24 +18,24 @@ android {
     namespace = "com.fademstudio.oyunradar"
     compileSdk = 36
     // Shared by every plugin; a mismatch makes Gradle pick the lower one and fail.
-    ndkVersion = "27.0.12077973"
+    ndkVersion = "28.2.13676358"
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
         // flutter_local_notifications requires desugaring for java.time on
         // API < 26 devices.
         isCoreLibraryDesugaringEnabled = true
     }
 
     kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11.toString()
+        jvmTarget = JavaVersion.VERSION_17.toString()
     }
 
     defaultConfig {
         applicationId = "com.fademstudio.oyunradar"
         // AdMob's SDK requires API 23; Flutter's default of 21 is too low.
-        minSdk = 23
+        minSdk = flutter.minSdkVersion
         // Google Play requires API 36 for new apps from 31 August 2026.
         targetSdk = 36
         versionCode = flutter.versionCode
@@ -60,6 +60,15 @@ android {
     buildTypes {
         release {
             signingConfig = signingConfigs.getByName("release")
+            // R8 shrinks and obfuscates the AAB; plugins ship consumer keep
+            // rules, so the defaults are enough. proguard-rules.pro is empty
+            // but kept for app-specific rules if a plugin ever needs one.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

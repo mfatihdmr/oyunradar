@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/storage/local_store.dart';
@@ -153,6 +155,11 @@ class LibraryController extends Notifier<LibraryState> {
       ratings[game.slug] = value;
     }
     state = state.copyWith(ratings: ratings);
+    if (value != null) {
+      // Rating a game is the strongest positive signal; the prompt itself is
+      // throttled inside ReviewPrompt.
+      unawaited(ref.read(reviewPromptProvider).maybeRequest());
+    }
   }
 
   Future<void> setNote(GameSummary game, String? value) async {

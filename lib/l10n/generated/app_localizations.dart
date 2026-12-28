@@ -62,7 +62,8 @@ import 'app_localizations_tr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,17 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('tr')
+    Locale('tr'),
   ];
 
   /// Application name shown in the launcher and app bars
@@ -1499,6 +1502,60 @@ abstract class AppLocalizations {
   /// **'Cache storage'**
   String get settingsCache;
 
+  /// No description provided for @settingsExportLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Export library'**
+  String get settingsExportLibrary;
+
+  /// No description provided for @settingsExportLibraryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save favourites, ratings, notes and history as a JSON backup.'**
+  String get settingsExportLibraryHint;
+
+  /// No description provided for @settingsImportLibrary.
+  ///
+  /// In en, this message translates to:
+  /// **'Import library'**
+  String get settingsImportLibrary;
+
+  /// No description provided for @settingsImportLibraryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge a previously exported OyunRadar backup.'**
+  String get settingsImportLibraryHint;
+
+  /// No description provided for @settingsImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get settingsImport;
+
+  /// No description provided for @settingsImportConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Games, ratings, notes and history from the file will be merged into your current library. Nothing is deleted.'**
+  String get settingsImportConfirmBody;
+
+  /// No description provided for @settingsImportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That file is not a valid OyunRadar backup.'**
+  String get settingsImportInvalid;
+
+  /// No description provided for @settingsDataExported.
+  ///
+  /// In en, this message translates to:
+  /// **'Library exported'**
+  String get settingsDataExported;
+
+  /// No description provided for @settingsDataImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Library backup imported'**
+  String get settingsDataImported;
+
   /// No description provided for @settingsClearCache.
   ///
   /// In en, this message translates to:
@@ -1824,7 +1881,8 @@ abstract class AppLocalizations {
   String get dismiss;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1833,25 +1891,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'tr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'tr': return AppLocalizationsTr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

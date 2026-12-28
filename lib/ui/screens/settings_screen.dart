@@ -1,5 +1,10 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,6 +13,7 @@ import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/utils/context_x.dart';
 import '../../core/utils/formatters.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../state/library.dart';
 import '../../state/providers.dart';
 import '../../state/reminders.dart';
@@ -27,6 +33,9 @@ class SettingsScreen extends ConsumerWidget {
     final savedCount = ref.watch(
       libraryProvider.select((state) => state.savedCount),
     );
+    final version =
+        ref.watch(packageInfoProvider).valueOrNull?.version ??
+        AppConfig.appVersion;
 
     return Scaffold(
       body: SafeArea(
@@ -36,7 +45,7 @@ class SettingsScreen extends ConsumerWidget {
           children: [
             ScreenHeader(
               title: l10n.navSettings,
-              subtitle: '${AppConfig.appName} • ${AppConfig.appVersion}',
+              subtitle: '${AppConfig.appName} • $version',
               trailing: const AppIconBadge(
                 icon: Icons.settings_rounded,
                 size: 46,
@@ -192,6 +201,20 @@ class SettingsScreen extends ConsumerWidget {
               color: Palette.accentAlt,
               children: [
                 ListTile(
+                  leading: const Icon(Icons.upload_file_outlined),
+                  title: Text(l10n.settingsExportLibrary),
+                  subtitle: Text(l10n.settingsExportLibraryHint),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _exportLibrary(context, ref, l10n),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.download_outlined),
+                  title: Text(l10n.settingsImportLibrary),
+                  subtitle: Text(l10n.settingsImportLibraryHint),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => _importLibrary(context, ref, l10n),
+                ),
+                ListTile(
                   leading: const Icon(Icons.dns_outlined),
                   title: Text(l10n.settingsCache),
                   subtitle: Text(Fmt.bytes(client.cache.diskBytes)),
@@ -232,7 +255,7 @@ class SettingsScreen extends ConsumerWidget {
                 ListTile(
                   leading: const Icon(Icons.verified_outlined),
                   title: Text(l10n.settingsVersion),
-                  subtitle: Text(AppConfig.appVersion),
+                  subtitle: Text(version),
                 ),
                 ListTile(
                   leading: const Icon(Icons.cloud_outlined),
@@ -362,6 +385,103 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Writes the whole on-device library to a JSON file and hands it to the
+  /// system share sheet, so the user can keep a backup anywhere they like.
+  Future<void> _exportLibrary(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    try {
+      final json = jsonEncode(ref.read(localStoreProvider).exportLibrary());
+      final dir = await getTemporaryDirectory();
+      final stamp = DateTime.now().toIso8601String().replaceAll(':', '-');
+      final file = File('${dir.path}/oyunradar-library-$stamp.json');
+      await file.writeAsString(json, flush: true);
+      if (!context.mounted) return;
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path)], subject: AppConfig.appName),
+      );
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.settingsDataExported)),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.errorTitle)));
+      }
+    }
+  }
+
+  /// Picks a previously exported JSON file and merges it into the library.
+  /// Import is additive, so the current data is never lost; the user still
+  /// confirms first because a stray file pick should not mutate anything.
+  Future<void> _importLibrary(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l10n,
+  ) async {
+    try {
+      final picked = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: const ['json', 'txt'],
+        withData: true,
+      );
+      final bytes = picked?.files.single.bytes;
+      if (bytes == null || !context.mounted) return;
+
+      final decoded = jsonDecode(utf8.decode(bytes));
+      if (decoded is! Map<String, dynamic>) {
+        throw const FormatException('not a library export');
+      }
+
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder:
+            (context) => AlertDialog(
+              title: Text(l10n.settingsImportLibrary),
+              content: Text(l10n.settingsImportConfirmBody),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context, false),
+                  child: Text(l10n.cancel),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(context, true),
+                  child: Text(l10n.settingsImport),
+                ),
+              ],
+            ),
+      );
+      if (confirmed != true || !context.mounted) return;
+
+      final imported = await ref
+          .read(localStoreProvider)
+          .importLibrary(decoded);
+      if (!imported) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(l10n.settingsImportInvalid)),
+          );
+        }
+        return;
+      }
+      ref.invalidate(libraryProvider);
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.settingsDataImported)),
+      );
+    } catch (_) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(l10n.settingsImportInvalid)));
+      }
+    }
   }
 
   /// Enabling reminders needs the Android 13+ runtime grant first; a denial

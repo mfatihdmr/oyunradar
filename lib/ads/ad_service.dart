@@ -46,27 +46,41 @@ class AdService {
     try {
       await MobileAds.instance.initialize();
       final info = ConsentInformation.instance;
-      final updated = Completer<void>();
-      info.requestConsentInfoUpdate(
-        ConsentRequestParameters(tagForUnderAgeOfConsent: false),
-        () => updated.complete(),
-        (error) => updated.completeError(error),
-      );
-      await updated.future;
+      var canRequest = false;
+      try {
+        final updated = Completer<void>();
+        info.requestConsentInfoUpdate(
+          ConsentRequestParameters(tagForUnderAgeOfConsent: false),
+          () => updated.complete(),
+          (error) => updated.completeError(error),
+        );
+        await updated.future;
 
-      FormError? formError;
-      await ConsentForm.loadAndShowConsentFormIfRequired(
-        (error) => formError = error,
-      );
-      final consentError = formError;
-      if (consentError != null) {
-        throw StateError(consentError.message);
+        FormError? formError;
+        await ConsentForm.loadAndShowConsentFormIfRequired(
+          (error) => formError = error,
+        );
+        // A missing/misconfigured UMP form must not disable ads everywhere:
+        // canRequestAds() still returns false where consent is required,
+        // while the rest of the world keeps seeing ads.
+        final consentError = formError;
+        if (consentError != null && kDebugMode) {
+          debugPrint('consent form unavailable: ${consentError.message}');
+        }
+
+        _privacyOptionsRequired =
+            await info.getPrivacyOptionsRequirementStatus() ==
+            PrivacyOptionsRequirementStatus.required;
+        canRequest = await info.canRequestAds();
+      } catch (error) {
+        // Consent plumbing failed (offline first launch, UMP misconfiguration):
+        // fall back to canRequestAds() alone before giving up on ads.
+        if (kDebugMode) debugPrint('consent flow unavailable: $error');
+        try {
+          canRequest = await info.canRequestAds();
+        } catch (_) {}
       }
-
-      _privacyOptionsRequired =
-          await info.getPrivacyOptionsRequirementStatus() ==
-          PrivacyOptionsRequirementStatus.required;
-      if (!await info.canRequestAds()) return;
+      if (!canRequest) return;
 
       final configuredDevices = const String.fromEnvironment(
         'ADMOB_TEST_DEVICE_IDS',

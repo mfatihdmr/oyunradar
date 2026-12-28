@@ -7,6 +7,16 @@
 
 # The following line activates a set of recommended lints for Flutter apps,
 # packages, and plugins designed to encourage good coding practices.
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - web/**
+  errors:
+    # Flutter 3.50 moved Material widgets to package:material_ui and marks
+    # flutter/material.dart deprecated. The app still compiles and runs on it;
+    # migrating every import is a separate, deliberate change.
+    deprecated_member_use: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:

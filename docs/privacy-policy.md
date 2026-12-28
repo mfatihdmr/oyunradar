@@ -1,6 +1,6 @@
 # OyunRadar — Privacy Policy
 
-**Effective date:** November 30, 2026
+**Effective date:** December 27, 2026
 **Contact:** muhammetfatihdemr@gmail.com
 **App:** OyunRadar (`com.fademstudio.oyunradar`), version 1.0.0
 
@@ -21,6 +21,12 @@ The following data stays on your device in local storage:
 - An offline cache of catalogue data from RAWG (clearable in Settings)
 - Release reminders for wishlisted games, scheduled locally on your device
   (no data is sent anywhere to create or deliver them)
+
+You can also export your library (favourites, wishlist, played games,
+ratings, notes, history and game snapshots) as a JSON file from
+**Settings > Export library**, and merge a previous export back with
+**Settings > Import library**. Exports stay under your control; the app never
+uploads them anywhere.
 
 Use **Settings > Reset library** to remove library and history data, **Settings >
 Clear cache** to remove cached catalogue data, or uninstall the app to remove
@@ -56,9 +62,15 @@ https://policies.google.com/privacy
 
 You can:
 
-- Turn ads off in **Settings > Ads**
+- Answer Google's consent form when it appears (required in some regions,
+  e.g. the EEA and UK, before ads can be shown)
 - Open ad privacy and consent options in the app when available
+  (**Settings > Ads > Ad privacy options**)
 - Reset your advertising id via Android Settings > Google > Ads
+
+Where consent regulations apply, ads are only requested after you grant
+consent; where they do not, the app shows ads to keep it free. Ads cannot be
+disabled inside the app itself.
 
 ## 5. Permissions
 

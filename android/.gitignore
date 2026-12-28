@@ -15,3 +15,6 @@ key.properties
 
 keystore.properties
 /keystores/
+
+# Gradle build output
+/build/

@@ -52,7 +52,7 @@ class ReleaseReminderService {
       }
       await _plugin.initialize(
         const InitializationSettings(
-          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          android: AndroidInitializationSettings('@drawable/ic_notification'),
         ),
         onDidReceiveNotificationResponse: _onResponse,
       );
@@ -172,7 +172,7 @@ class ReleaseReminderService {
               channelDescription: _channelDescription,
               importance: Importance.defaultImportance,
               priority: Priority.defaultPriority,
-              icon: '@mipmap/ic_launcher',
+              icon: '@drawable/ic_notification',
             ),
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
