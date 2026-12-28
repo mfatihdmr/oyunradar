@@ -72,7 +72,16 @@ Where consent regulations apply, ads are only requested after you grant
 consent; where they do not, the app shows ads to keep it free. Ads cannot be
 disabled inside the app itself.
 
-## 5. Permissions
+## 5. Crash diagnostics (Firebase Crashlytics)
+
+In release builds the app reports crashes and non-fatal errors to Google
+Firebase Crashlytics so stability problems can be fixed. Reports contain the
+stack trace, the app version, device model and OS version. They do **not**
+contain your library, ratings, notes, search terms or any personal data, and
+Crashlytics collection is disabled in debug builds. Reports are governed by
+Google's privacy policy: https://policies.google.com/privacy
+
+## 6. Permissions
 
 The app requests **internet access** in its Android manifest and, if you
 enable wishlist release reminders, the **notification permission** used to
@@ -81,13 +90,13 @@ ID where permitted. The app never requests
 location, camera, contacts, microphone, or storage permissions. Video trailers
 play inside the app and do not access your camera or microphone.
 
-## 6. Children's privacy
+## 7. Children's privacy
 
 The app is intended for general audiences and is not directed at children. Ad
 requests use a **PG maximum content rating**, and Google's advertising policies
 still apply.
 
-## 7. Data deletion
+## 8. Data deletion
 
 Because all personal data is stored only on your device, deletion is simple:
 use **Settings > Reset library** for library and history data, **Settings >
@@ -95,7 +104,7 @@ Clear cache** for cached catalogue data, or uninstall the app to remove all
 locally stored app data. No server-side copy exists to delete. If you have
 questions, contact muhammetfatihdemr@gmail.com.
 
-## 8. Changes
+## 9. Changes
 
 If this policy changes, the updated version will be published at this URL and
 the effective date above will be revised.

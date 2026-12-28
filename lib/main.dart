@@ -1,3 +1,5 @@
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +18,25 @@ import 'state/providers.dart';
 /// synchronously, which keeps the widget tree free of `FutureBuilder` boilerplate.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Crashlytics only supports Android/iOS; collecting in debug builds would
+  // flood the dashboard with tester noise, so it stays release-only.
+  final supportsCrashlytics =
+      !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  if (supportsCrashlytics) {
+    await Firebase.initializeApp();
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+      kReleaseMode,
+    );
+    FlutterError.onError =
+        FirebaseCrashlytics.instance.recordFlutterFatalError;
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
 
   if (kReleaseMode) {
     final issues = AppConfig.releaseIssues;
