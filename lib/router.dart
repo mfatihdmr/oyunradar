@@ -22,12 +22,17 @@ class GalleryArgs {
     required this.index,
     required this.title,
     this.movies = const [],
+    this.movie,
   });
 
   final List<String> urls;
   final int index;
   final String title;
   final List<RawgMovie> movies;
+
+  /// When set, the gallery opens straight into this trailer's player instead
+  /// of the screenshot pager (used by the trailer tiles on the detail page).
+  final RawgMovie? movie;
 }
 
 final appRouterProvider = Provider<GoRouter>((ref) {

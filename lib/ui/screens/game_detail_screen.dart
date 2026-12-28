@@ -1373,7 +1373,8 @@ class _MediaStrip extends StatelessWidget {
                         urls: gallery,
                         index: 0,
                         title: detail.summary.name,
-                        movies: [movie],
+                        movies: movies,
+                        movie: movie,
                       ),
                     ),
                 child: ClipRRect(

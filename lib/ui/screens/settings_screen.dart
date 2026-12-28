@@ -18,6 +18,7 @@ import '../../state/library.dart';
 import '../../state/providers.dart';
 import '../../state/reminders.dart';
 import '../widgets/app_ui.dart';
+import 'webview_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -273,14 +274,24 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(l10n.settingsPrivacy),
                   enabled: AppConfig.privacyPolicyUrl.isNotEmpty,
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => _open(context, AppConfig.privacyPolicyUrl),
+                  onTap:
+                      () => _openPage(
+                        context,
+                        AppConfig.privacyPolicyUrl,
+                        l10n.settingsPrivacy,
+                      ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.description_outlined),
                   title: Text(l10n.settingsTerms),
                   enabled: AppConfig.termsUrl.isNotEmpty,
                   trailing: const Icon(Icons.chevron_right_rounded),
-                  onTap: () => _open(context, AppConfig.termsUrl),
+                  onTap:
+                      () => _openPage(
+                        context,
+                        AppConfig.termsUrl,
+                        l10n.settingsTerms,
+                      ),
                 ),
                 ListTile(
                   leading: const Icon(Icons.mail_outline_rounded),
@@ -507,6 +518,16 @@ class SettingsScreen extends ConsumerWidget {
     await ref
         .read(settingsControllerProvider.notifier)
         .setRemindWishlist(value);
+  }
+
+  /// Legal pages open in an in-app viewer; anything else stays external.
+  void _openPage(BuildContext context, String url, String title) {
+    if (url.isEmpty) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => WebViewScreen(url: url, title: title),
+      ),
+    );
   }
 
   Future<void> _open(BuildContext context, String url) async {

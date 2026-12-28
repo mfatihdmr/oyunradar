@@ -43,7 +43,10 @@ class _GalleryScreenState extends ConsumerState<GalleryScreen>
   @override
   void initState() {
     super.initState();
-    if (widget.args.urls.isEmpty && widget.args.movies.isNotEmpty) {
+    final autoplay = widget.args.movie;
+    if (autoplay != null) {
+      _playing = autoplay;
+    } else if (widget.args.urls.isEmpty && widget.args.movies.isNotEmpty) {
       _playing = widget.args.movies.first;
     }
   }
