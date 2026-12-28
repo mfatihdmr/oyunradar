@@ -979,7 +979,10 @@ class _Requirements extends StatelessWidget {
     }
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(children: cards),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: cards,
+      ),
     );
   }
 }
@@ -1122,7 +1125,10 @@ class _Facts extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: AppSurface(
             padding: const EdgeInsets.all(16),
-            child: Column(children: rows),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: rows,
+            ),
           ),
         ),
       ],
