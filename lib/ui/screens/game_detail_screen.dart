@@ -1395,19 +1395,9 @@ class _MediaStrip extends StatelessWidget {
                           decoration: BoxDecoration(color: Color(0x4D000000)),
                         ),
                       ),
-                      Center(
-                        child: Container(
-                          padding: const EdgeInsets.all(9),
-                          decoration: BoxDecoration(
-                            color: Colors.black38,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white54),
-                          ),
-                          child: const Icon(
-                            Icons.play_arrow_rounded,
-                            size: 32,
-                            color: Colors.white,
-                          ),
+                      const Positioned.fill(
+                        child: Center(
+                          child: _TrailerPlayBadge(),
                         ),
                       ),
                       Positioned(
@@ -1431,6 +1421,27 @@ class _MediaStrip extends StatelessWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+class _TrailerPlayBadge extends StatelessWidget {
+  const _TrailerPlayBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(9),
+      decoration: BoxDecoration(
+        color: Colors.black38,
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white54),
+      ),
+      child: const Icon(
+        Icons.play_arrow_rounded,
+        size: 32,
+        color: Colors.white,
+      ),
     );
   }
 }
